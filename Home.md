@@ -1,4 +1,4 @@
-# Welcome to the **Metahash_C_MHC** wiki!
+# Welcome to the Metahash_C_MHC** wiki!
 
 This repository contains service source code written in C++ that allows to perform basic operations in the MetaHash network. Such operations are the following: 
 1. address generation using cryptography module, 
