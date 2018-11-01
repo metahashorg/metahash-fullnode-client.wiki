@@ -4,4 +4,4 @@ This repository contains service source code written in C++ that allows to perfo
 
 For your convenience you can download an already built **docker container**, see [releases](https://github.com/metahashorg/crypt_example_c/releases) of this repository
 
-Please see technical details about Docker's build and dependencies in the section [Build and Dependices](https://github.com/metahashorg/crypt_example_c/wiki/Build-and-Dependices).
+Please see technical details about service`s build and dependencies in the section [Build and Dependices](https://github.com/metahashorg/crypt_example_c/wiki/Build-and-Dependices).
