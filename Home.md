@@ -3,7 +3,8 @@
 This repository contains service source code written in C++ that allows to perform many of the operations available in the MetaHash network. Such operations are the following: 
 1. address generation using cryptography module, 
 2. fetching balance and history for wallet, 
-3. creating and sending transaction as well as getting information about performing transaction by hash. 
+3. creating and sending transaction,
+4. getting information about performing transaction by hash. 
 
 To find out more about all actions in the Metahash network please follow these links: 
 1. [Getting started with Metahash network](https://developers.metahash.org/hc/en-us/articles/360002712193-Getting-started-with-Metahash-network), 
