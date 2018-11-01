@@ -1,4 +1,4 @@
-Create wallet
+## Create wallet
 
 ```shell
 {
@@ -8,7 +8,7 @@ Create wallet
 }
 ```
 
-Balance
+## Balance
 
 ```shell
 {
@@ -19,7 +19,7 @@ Balance
 }
 ```
 
-History
+## History
 
 ```shell
 {
@@ -30,7 +30,7 @@ History
 }
 ```
 
-Create transaction
+## Create transaction
 
 ```shell
 {
@@ -41,7 +41,7 @@ Create transaction
 }
 ```
 
-Send transaction
+## Send transaction
 
 ```shell
 {
@@ -52,7 +52,7 @@ Send transaction
 }
 ```
 
-Get block by hash
+## Get block by hash
 
 ```shell
 {
@@ -63,7 +63,7 @@ Get block by hash
 }
 ```
 
-Get block by number
+## Get block by number
 
 ```shell
 {
@@ -74,7 +74,7 @@ Get block by number
 }
 ```
 
-Get blocks
+## Get blocks
 
 ```shell
 {
@@ -85,7 +85,7 @@ Get blocks
 }
 ```
 
-Get blocks count
+## Get blocks count
 
 ```shell
 {
@@ -95,7 +95,7 @@ Get blocks count
 }
 ```
 
-Get block dump by hash
+## Get block dump by hash
 
 ```shell
 {
@@ -106,7 +106,7 @@ Get block dump by hash
 }
 ```
 
-Get block dump by number
+## Get block dump by number
 
 ```shell
 {
@@ -117,7 +117,7 @@ Get block dump by number
 }
 ```
 
-Get last transactions
+## Get last transactions
 
 ```shell
 {
@@ -127,7 +127,7 @@ Get last transactions
 }
 ```
 
-Get transaction
+## Get transaction
 
 ```shell
 {
