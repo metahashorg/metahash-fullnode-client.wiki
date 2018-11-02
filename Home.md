@@ -1,6 +1,6 @@
 # Welcome to the Metahash C++ client wiki!
 
-This repository contains Metahash client's source code written in C++. For your convenience you are advised to download an already built docker container, see [releases](https://github.com/metahashorg/crypt_example_c/releases) of this repository.
+This repository contains Metahash client's source code written in C++. You can use JSON RPC to work with Metahash C++ client. For your convenience you are advised to download an already built docker container, see [releases](https://github.com/metahashorg/crypt_example_c/releases) of this repository.
 
 ## Capabilities
 
