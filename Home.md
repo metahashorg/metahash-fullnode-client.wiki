@@ -17,6 +17,8 @@ To find out more about some actions in the Metahash network please follow these 
 
 ## Install and Usage
 
-Please see technical details about Metahash C++ client in the [Build and Dependencies](https://github.com/metahashorg/crypt_example_c/wiki/Build-and-Dependices) section.
+Metahash C++ client is an http server that accepts requests and redirects them to the torrents MetaHash network works with. Some functions such as address generating server performs locally. It works with POST requests in JSON RPC format. Currently this service is a not cross-platform service, it can run only on Linux OS.
+
+Please see technical details about Metahash C++ client's build and dependencies in the [Build and Dependencies](https://github.com/metahashorg/crypt_example_c/wiki/Build-and-Dependices) section.
 
 For more information about all available methods and their usage, please read the [Usage](https://github.com/metahashorg/crypt_example_c/wiki/Usage) section.
