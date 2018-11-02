@@ -1,4 +1,4 @@
-[Home C_MHC](https://github.com/metahashorg/crypt_example_c/wiki/C_MHC)
+[Home C_MHC](https://github.com/metahashorg/crypt_example_c/wiki)
 
 [Build and Dependencies](https://github.com/metahashorg/crypt_example_c/wiki/Build-and-Dependencies)
 
