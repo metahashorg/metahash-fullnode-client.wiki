@@ -10,10 +10,12 @@ Metahash C++ client  allows to perform many of the operations available in the M
 3. creating and sending transaction,
 4. getting information about performing transaction by hash and much more operations. 
 
-To find out more about all actions in the Metahash network please follow these links: 
+To find out more about some actions in the Metahash network please follow these links: 
 1. [Getting started with Metahash network](https://developers.metahash.org/hc/en-us/articles/360002712193-Getting-started-with-Metahash-network), 
 2. [Creating transactions](https://developers.metahash.org/hc/en-us/articles/360003271694-Creating-transactions) 
 3.  [Operations with MetaHash address](https://developers.metahash.org/hc/en-us/articles/360008382213-Operations-with-MetaHash-address).
+
+## Install and Usage
 
 Please see technical details about Metahash C++ client in the [Build and Dependencies](https://github.com/metahashorg/crypt_example_c/wiki/Build-and-Dependices) section.
 
