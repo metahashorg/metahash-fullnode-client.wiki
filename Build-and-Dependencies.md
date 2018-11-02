@@ -6,7 +6,7 @@ Clone the repository by:
 git clone https://github.com/metahashorg/crypt_example_c
 ```
 
-## Dependices:
+## Dependencies:
 
 ```
 boost 1.67
