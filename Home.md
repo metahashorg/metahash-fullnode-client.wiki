@@ -15,6 +15,6 @@ To find out more about all actions in the Metahash network please follow these l
 2. [Creating transactions](https://developers.metahash.org/hc/en-us/articles/360003271694-Creating-transactions) 
 3.  [Operations with MetaHash address](https://developers.metahash.org/hc/en-us/articles/360008382213-Operations-with-MetaHash-address).
 
-Please see technical details about service`s build and dependencies in the [Build and Dependices](https://github.com/metahashorg/crypt_example_c/wiki/Build-and-Dependices) section.
+Please see technical details about service`s build and dependencies in the [Build and Dependencies](https://github.com/metahashorg/crypt_example_c/wiki/Build-and-Dependices) section.
 
 For more information about all available methods and their usage, please read the [Usage](https://github.com/metahashorg/crypt_example_c/wiki/Usage) section.
