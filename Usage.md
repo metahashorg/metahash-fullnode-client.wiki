@@ -47,7 +47,7 @@
 {
   "id":decimal, 
   "version":"1.0.0",
-  "method":"create-tx", 
+  "method":"send-tx", 
   "params":{"address":hexstr, "to":hexstr, "value":decimal, "nonce":decimal}
 }
 ```
@@ -112,7 +112,7 @@
 {
   "id":decimal, 
   "version":"1.0.0",
-  "method":"get-dump-block-by-hash", 
+  "method":"get-dump-block-by-number", 
   "params":{"number":decimal}
 }
 ```
