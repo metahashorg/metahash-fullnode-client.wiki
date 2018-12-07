@@ -1,4 +1,4 @@
-## Create docker file:
+## Create docker file
 
 This doc will show you how to build container from Dockerfile. Docker will setup all depencies within container, download precompiled libraries and binaries.
 
