@@ -43,7 +43,7 @@ See the list of images to make sure that the loading has been completed successf
 ```
 # sudo docker images
 REPOSITORY           	TAG             	IMAGE ID        	CREATED         	SIZE
-ubuntu16_metahash_gcc7   1               	a7190661627d    	11 days ago     	737MB
+mhp                     1               	a7190661627d    	11 days ago     	737MB
 hello-world          	latest          	4ab4c602aa5e    	2 months ago    	1.84kB
 ```
 Docker container is on the list and it is available for use. 
