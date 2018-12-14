@@ -8,35 +8,31 @@ mkdir /tmp/mhp
 cd /tmp/mhp
 ```
 ### Step2. Dockerfile
-Then copy and paste contents of paste below to Dockerfile, save it
+Then clone the repository by: 
 ```shell
-FROM ubuntu:16.04
-MAINTAINER metahash
-EXPOSE 9999 9999
-WORKDIR /opt/mhservice
-RUN apt update
-RUN apt install -y software-properties-common wget
-RUN wget https://raw.githubusercontent.com/metahashorg/crypt_example_c/master/pre_compiled/settings.json
-RUN wget https://raw.githubusercontent.com/metahashorg/crypt_example_c/master/pre_compiled/startup.sh
-RUN wget -P /usr/lib/ https://raw.githubusercontent.com/metahashorg/crypt_example_c/master/pre_compiled/libcrypto.so.1.1
-RUN wget -P /usr/lib/ https://raw.githubusercontent.com/metahashorg/crypt_example_c/master/pre_compiled/libssl.so.1.1
-RUN wget https://raw.githubusercontent.com/metahashorg/crypt_example_c/master/pre_compiled/metahash_proxy_service
-RUN chmod a+x startup.sh /usr/lib/libcrypto.so.1.1 /usr/lib/libssl.so.1.1 metahash_proxy_service
-RUN add-apt-repository -y ppa:ubuntu-toolchain-r/test
-RUN apt update
-RUN apt -y install gcc-8 g++-8
-RUN update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-8 60 --slave /usr/bin/g++ g++ /usr/bin/g++-8
-ENTRYPOINT "/opt/mhservice/startup.sh"
+git clone https://github.com/metahashorg/crypt_example_c
+```
+See Dockerfile:
+```
+https://github.com/metahashorg/crypt_example_c/blob/master/pre_compiled/Dockerfile
 ```
 ### Step3. Build
 ```shell
 sudo run docker build -t mh_proxy . --no-cache
 ```
-### Step4. Run docker
+### Step4. Network
+To configure network use ```https://github.com/metahashorg/crypt_example_c/blob/master/pre_compiled/start_docker_mhp.sh```
+as follows: 
+```shell
+./start_docker_mhp.sh docker_image_name network
+```
+Note: default is net-dev.
+ 
+### Step5. Run docker
 ```shell
 sudo docker run -it -p 9999:9999 -d -v ~/wallet:/opt/mhservice/wallet mh_proxy
 ```
-### Step5. Example of using the MHC client
+### Step6. Example of using the MHC client
 Once the installation is completed, MHC client is ready to be used, for example, for generating an address: 
 ```
 # curl -s -X POST --data '{"id":1,"version":"1.0.0","method":"generate"}' 0.0.0.0:9999
