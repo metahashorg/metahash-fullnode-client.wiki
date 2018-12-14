@@ -8,31 +8,29 @@ mkdir /tmp/mhp
 cd /tmp/mhp
 ```
 ### Step2. Dockerfile
-Then clone the repository by: 
-```shell
-git clone https://github.com/metahashorg/crypt_example_c
+Use Dockerfile:
 ```
-See Dockerfile:
-```
-https://github.com/metahashorg/crypt_example_c/blob/master/pre_compiled/Dockerfile
+wget https://github.com/metahashorg/crypt_example_c/blob/master/pre_compiled/Dockerfile
 ```
 ### Step3. Build
 ```shell
 sudo run docker build -t mh_proxy . --no-cache
 ```
-### Step4. Network
-To configure network use ```https://github.com/metahashorg/crypt_example_c/blob/master/pre_compiled/start_docker_mhp.sh```
-as follows: 
+
+### Step4. Running container
 ```shell
-./start_docker_mhp.sh docker_image_name network
+wget https://github.com/metahashorg/crypt_example_c/blob/master/pre_compiled/start_docker_mhp.sh
+chmod +x docker_mhp.sh
+./docker_mhp.sh mh_proxy dev
 ```
-Note: default is net-dev.
+
+where
  
-### Step5. Run docker
-```shell
-sudo docker run -it -p 9999:9999 -d -v ~/wallet:/opt/mhservice/wallet mh_proxy
-```
-### Step6. Example of using the MHC client
+`mh_proxy` - docker container name you’ve built on previous step,
+
+`dev` - network name. Default is dev.
+
+### Step5. Example of using the MHC client
 Once the installation is completed, MHC client is ready to be used, for example, for generating an address: 
 ```
 # curl -s -X POST --data '{"id":1,"version":"1.0.0","method":"generate"}' 0.0.0.0:9999
