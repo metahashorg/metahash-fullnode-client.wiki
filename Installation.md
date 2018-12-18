@@ -80,5 +80,5 @@ Once the installation is completed, MHC client is ready to be used, for example,
 ```
 Generated keys can be found in the folder configured on Step 4: `~/wallet/`
 
-For more information about the MHC client, available methods and capabilities, see [https://github.com/metahashorg/crypt_example_c/wiki/Usage](https://github.com/metahashorg/crypt_example_c/wiki/Usage)
+For more information about the MHC client, available methods and capabilities, see [https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage)
 
