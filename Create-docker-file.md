@@ -10,7 +10,7 @@ cd /tmp/mhp
 ### Step2. Dockerfile
 Use Dockerfile:
 ```
-wget https://github.com/metahashorg/crypt_example_c/blob/master/pre_compiled/Dockerfile
+wget https://github.com/metahashorg/metahash-fullnode-client/blob/master/pre_compiled/Dockerfile
 ```
 ### Step3. Build
 ```shell
@@ -19,16 +19,16 @@ sudo run docker build -t mh_proxy . --no-cache
 
 ### Step4. Running container
 ```shell
-wget https://github.com/metahashorg/crypt_example_c/blob/master/pre_compiled/start_docker_mhp.sh
+wget https://github.com/metahashorg/metahash-fullnode-client/blob/master/pre_compiled/start_docker_mhp.sh
 chmod +x docker_mhp.sh
-./docker_mhp.sh mh_proxy dev
+./docker_mhp.sh mh_proxy main
 ```
 
 where
  
 `mh_proxy` - docker container name you’ve built on previous step,
 
-`dev` - network name (main|dev|v8). Default is main.
+`main` - network name (main|dev|v8). Default is main.
 
 ### Step5. Example of using the MHC client
 Once the installation is completed, MHC client is ready to be used, for example, for generating an address: 
@@ -47,4 +47,4 @@ Once the installation is completed, MHC client is ready to be used, for example,
 ```
 Generated keys can be found in the folder: `~/wallet/`
 
-For more information about the MHC client, available methods and capabilities, see [https://github.com/metahashorg/crypt_example_c/wiki/Usage](https://github.com/metahashorg/crypt_example_c/wiki/Usage)
+For more information about the MHC client, available methods and capabilities, see [https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage)
