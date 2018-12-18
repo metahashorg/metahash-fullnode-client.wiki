@@ -3,7 +3,7 @@
 Clone the repository by:
 
 ```shell
-git clone https://github.com/metahashorg/crypt_example_c
+git clone https://github.com/metahashorg/metahash-fullnode-client
 ```
 
 ## Dependencies:
