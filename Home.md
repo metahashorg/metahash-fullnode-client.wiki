@@ -1,6 +1,6 @@
-# Welcome to the Metahash C++ client wiki!
+# Welcome to the Metahash C++ fullnode client wiki!
 
-This repository contains Metahash client's source code written in C++. You can use JSON RPC to work with Metahash C++ client. For your convenience you are advised to download an already built docker container, see [releases](https://github.com/metahashorg/crypt_example_c/releases) of this repository.
+This repository contains Metahash client's source code written in C++. You can use JSON RPC to work with Metahash C++ client. For your convenience you are advised to download an already built docker container, see [releases](https://github.com/metahashorg/metahash-fullnode-client/releases) of this repository.
 
 ## Capabilities
 
@@ -19,6 +19,6 @@ To find out more about some actions in the Metahash network please follow these 
 
 Metahash C++ client is an http server that accepts requests and redirects them to the torrents MetaHash network works with. Some functions such as address generating server performs locally. It works with POST requests in JSON RPC format. MetaHash C ++ client is able to work with a local balances and transactions database. Currently this service is a not cross-platform service, it can run only on Linux OS.
 
-Please see technical details about Metahash C++ client's build and dependencies in the [Build and Dependencies](https://github.com/metahashorg/crypt_example_c/wiki/Build-and-Dependices) section.
+Please see technical details about Metahash C++ client's build and dependencies in the [Build and Dependencies](https://github.com/metahashorg/metahash-fullnode-client/wiki/Build-and-Dependices) section.
 
-To find out more about how to install MHC client from docker container please follow this link: [Installation](https://github.com/metahashorg/crypt_example_c/wiki/Installation). For more information about all available methods and their usage, please read the [Usage](https://github.com/metahashorg/crypt_example_c/wiki/Usage) section.
+To find out more about how to install MHC client from docker container please follow this link: [Installation](https://github.com/metahashorg/metahash-fullnode-client/wiki/Installation). For more information about all available methods and their usage, please read the [Usage](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage) section.
