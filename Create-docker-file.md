@@ -28,7 +28,7 @@ where
  
 `mh_proxy` - docker container name you’ve built on previous step,
 
-`dev` - network name. Default is dev.
+`dev` - network name (main|dev|v8). Default is main.
 
 ### Step5. Example of using the MHC client
 Once the installation is completed, MHC client is ready to be used, for example, for generating an address: 
