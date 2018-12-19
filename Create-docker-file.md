@@ -14,7 +14,7 @@ wget https://github.com/metahashorg/metahash-fullnode-client/blob/master/pre_com
 ```
 ### Step3. Build
 ```shell
-sudo run docker build -t mh_proxy . --no-cache
+sudo docker build -t mh_proxy . --no-cache
 ```
 
 ### Step4. Running container
