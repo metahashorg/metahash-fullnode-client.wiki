@@ -10,7 +10,7 @@ cd /tmp/mhp
 ### Step2. Dockerfile
 Use Dockerfile:
 ```
-wget https://github.com/metahashorg/metahash-fullnode-client/blob/master/pre_compiled/Dockerfile
+wget https://raw.githubusercontent.com/metahashorg/metahash-fullnode-client/master/pre_compiled/Dockerfile
 ```
 ### Step3. Build
 ```shell
@@ -19,7 +19,7 @@ sudo docker build -t mh_proxy . --no-cache
 
 ### Step4. Running container
 ```shell
-wget https://github.com/metahashorg/metahash-fullnode-client/blob/master/pre_compiled/start_docker_mhp.sh
+wget https://raw.githubusercontent.com/metahashorg/metahash-fullnode-client/master/pre_compiled/start_docker_mhp.sh
 chmod +x docker_mhp.sh
 ./docker_mhp.sh mh_proxy main
 ```
