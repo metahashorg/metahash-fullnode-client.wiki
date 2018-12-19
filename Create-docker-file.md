@@ -45,6 +45,6 @@ Once the installation is completed, MHC client is ready to be used, for example,
   }
 }
 ```
-Generated keys can be found in the folder: `~/wallet/`
+Generated keys can be found in the folder: `~/wallet.net/` where net - network name, for example `~/wallet.main/`
 
 For more information about the MHC client, available methods and capabilities, see [https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage)
