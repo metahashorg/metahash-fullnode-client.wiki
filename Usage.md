@@ -15,7 +15,7 @@
   "id":decimal, 
   "version":"1.0.0",
   "method":"fetch-balance", 
-  "params": {"address":hexstr}
+  "params": {"address":"hexstr"}
 }
 ```
 
@@ -26,7 +26,7 @@
   "id":decimal, 
   "version":"1.0.0",
   "method":"fetch-history", 
-  "params": {"address":hexstr}
+  "params": {"address":"hexstr"}
 }
 ```
 
@@ -37,7 +37,7 @@
   "id":decimal, 
   "version":"1.0.0",
   "method":"create-tx", 
-  "params":{"address":hexstr, "to":hexstr, "value":decimal, "nonce":decimal}
+  "params":{"address":"hexstr", "to":"hexstr", "value":decimal, "nonce":decimal}
 }
 ```
 
@@ -48,7 +48,7 @@
   "id":decimal, 
   "version":"1.0.0",
   "method":"send-tx", 
-  "params":{"address":hexstr, "to":hexstr, "value":decimal, "nonce":decimal}
+  "params":{"address":"hexstr", "to":"hexstr", "value":decimal, "nonce":decimal}
 }
 ```
 
@@ -59,7 +59,7 @@
   "id":decimal, 
   "version":"1.0.0",
   "method":"get-block-by-hash", 
-  "params":{"hash":hexstr, "type":decimal, "countTxs":decimal, "beginTx":decimal}
+  "params":{"hash":"hexstr", "type":decimal, "countTxs":decimal, "beginTx":decimal}
 }
 ```
 
@@ -102,7 +102,7 @@
   "id":decimal, 
   "version":"1.0.0",
   "method":"get-dump-block-by-hash", 
-  "params":{"hash":hexstr}
+  "params":{"hash":"hexstr"}
 }
 ```
 
@@ -134,6 +134,6 @@
   "id":decimal, 
   "version":"1.0.0",
   "method":"get-tx", 
-  "params":{"hash":hexstr}
+  "params":{"hash":"hexstr"}
 }
 ```
