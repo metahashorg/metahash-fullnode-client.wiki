@@ -20,8 +20,8 @@ sudo docker build -t mh_proxy . --no-cache
 ### Step4. Running container
 ```shell
 wget https://raw.githubusercontent.com/metahashorg/metahash-fullnode-client/master/pre_compiled/start_docker_mhp.sh
-chmod +x docker_mhp.sh
-./docker_mhp.sh mh_proxy main
+chmod +x start_docker_mhp.sh
+sudo ./start_docker_mhp.sh mh_proxy main
 ```
 
 where
