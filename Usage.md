@@ -74,17 +74,6 @@
 }
 ```
 
-## Get blocks
-
-```shell
-{
-  "id":decimal, 
-  "version":"1.0.0",
-  "method":"get-blocks", 
-  "params":{"countBlocks":decimal, "beginBlock":decimal}
-}
-```
-
 ## Get blocks count
 
 ```shell
@@ -114,16 +103,6 @@
   "version":"1.0.0",
   "method":"get-dump-block-by-number", 
   "params":{"number":decimal}
-}
-```
-
-## Get last transactions
-
-```shell
-{
-  "id":decimal, 
-  "version":"1.0.0",
-  "method":"get-last-txs"
 }
 ```
 
