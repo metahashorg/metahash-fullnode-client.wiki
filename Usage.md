@@ -116,3 +116,11 @@
   "params":{"hash":"hexstr"}
 }
 ```
+
+## Get status
+
+```shell
+{
+  "method":"status"
+}
+```
