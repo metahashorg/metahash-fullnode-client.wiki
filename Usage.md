@@ -121,6 +121,8 @@
 
 ```shell
 {
+  "id":decimal, 
+  "version":"1.0.0",
   "method":"status"
 }
 ```
