@@ -16,6 +16,7 @@ wget https://raw.githubusercontent.com/metahashorg/metahash-fullnode-client/mast
 ```shell
 sudo docker build -t mh_proxy . --no-cache
 ```
+Before running this command, install docker, if it isn't installed yet. Please see instruction in [Installation-Step 2](https://github.com/metahashorg/metahash-fullnode-client/wiki/Installation#step-2-docker-installation) to do this.
 
 ### Step4. Running container
 ```shell
