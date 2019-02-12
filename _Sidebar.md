@@ -7,3 +7,5 @@
 [Docker installation](https://github.com/metahashorg/metahash-fullnode-client/wiki/Docker-installation)
 
 [Usage](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage)
+
+[Load testing results](https://github.com/metahashorg/metahash-fullnode-client/wiki/Load-testing-results)
