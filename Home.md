@@ -20,4 +20,4 @@ Metahash C++ client is an http server that accepts requests and redirects them t
 
 Please see technical details about Metahash C++ client's build and dependencies in the [Build and Dependencies](https://github.com/metahashorg/metahash-fullnode-client/wiki/Build-and-Dependencies) section.
 
-To find out more about how to install MHC client from docker container please follow this link: [Installation](https://github.com/metahashorg/metahash-fullnode-client/wiki/Installation). For more information about all available methods and their usage, please read the [Usage](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage) section.
+For more information about all available methods and their usage, please read the [Usage](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage) section.
