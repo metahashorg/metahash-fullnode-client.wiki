@@ -1,7 +1,6 @@
 # Welcome to the Metahash C++ fullnode client wiki!
 
-This repository contains Metahash client's source code written in C++. You can use JSON RPC to work with Metahash C++ client. For your convenience you are advised to download an already built docker container, see [releases](https://github.com/metahashorg/metahash-fullnode-client/releases) of this repository.
-
+This repository contains Metahash client's source code written in C++. You can use JSON RPC to work with Metahash C++ client. 
 ## Capabilities
 
 Metahash C++ client  allows to perform many of the operations available in the MetaHash network. Such operations are the following: 
