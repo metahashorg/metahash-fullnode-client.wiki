@@ -4,6 +4,6 @@
 
 [Create docker file](https://github.com/metahashorg/metahash-fullnode-client/wiki/Create-docker-file)
 
-[Installation](https://github.com/metahashorg/metahash-fullnode-client/wiki/Installation)
+[Docker installation](https://github.com/metahashorg/metahash-fullnode-client/wiki/Docker-installation)
 
 [Usage](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage)
