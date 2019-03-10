@@ -1,10 +1,10 @@
 # API List
 
-* [generate](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage/generate)
-* [fetch-balance](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage/fetch-balance)
-* [fetch-history](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage/fetch-history)
-* [create-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage/create-tx)
-* [send-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage/send-tx)
+* [generate](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#generate)
+* [fetch-balance](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#fetch-balance)
+* [fetch-history](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#fetch-history)
+* [create-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#create-tx)
+* [send-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#send-tx)
 
 # API Reference
 
