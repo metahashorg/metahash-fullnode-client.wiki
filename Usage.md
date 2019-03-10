@@ -1,25 +1,88 @@
-## Create wallet
+# API List
 
+* [generate](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage/generate)
+* [fetch-balance](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage/fetch-balance)
+* [fetch-history](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage/fetch-history)
+* [create-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage/create-tx)
+* [send-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage/send-tx)
+
+# API Reference
+
+## generate
+Генерирует кошелек, в той сети, в которой запущен MHC клиент.
+### Parameters
+none
+### Returns
+`address` - wallet
+
+`pub_key` - wallet public key
+
+`prv_key` - wallet private key
+
+Также создаются 2 файла в папке /opt/mhp/wallet.main/ (main - если сеть запущена в main сети. Виды сетей: main|dev|v8) c именем созданного кошелька и расширениями prv и pub для приватного и публичного ключей соответственно.
+### Example
 ```shell
+// Request
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"generate"}' 0.0.0.0:9999
+
+// Result
 {
-  "id":decimal, 
-  "version":"1.0.0",
-  "method":"generate"
+  "jsonrpc":"2.0",
+  "id":1,
+  "result": 
+  {
+    "address":"0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c",
+    "pub_key":"30563...d0af",
+    "prv_key":"307402...ed0af"
+  }
+}
+
+// And files:
+/opt/mhp/wallet.main/0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.prv
+/opt/mhp/wallet.main/0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.pub
+```
+
+## fetch-balance
+Возвращает текущее состояние баланса для указанного в запросе адреса в той сети, в которой запущен MHC клиент.
+### Parameters
+`address` - адрес кошелька в HEX-формате.
+### Returns
+`address` - wallet
+
+`received` - получено
+
+`spent` - потрачено
+
+`count_received` - количество поступлений
+
+`count_spent":0` - количество отправлений
+
+`block_number` - номер блока
+
+`currentBlock` - количество блоков на данный момент
+### Example
+```shell
+// Request
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"fetch-balance", "params": {"address":"0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c"}}' 0.0.0.0:9999
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":1,
+  "result": 
+  {
+    "address":"0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c",
+    "received":1000000,
+    "spent":0,
+    "count_received":1,
+    "count_spent":0,
+    "block_number":7969,
+    "currentBlock":7970
+  }
 }
 ```
 
-## Balance
-
-```shell
-{
-  "id":decimal, 
-  "version":"1.0.0",
-  "method":"fetch-balance", 
-  "params": {"address":"hexstr"}
-}
-```
-
-## History
+## fetch-history
 
 ```shell
 {
@@ -30,7 +93,7 @@
 }
 ```
 
-## Create transaction
+## create-tx
 
 ```shell
 {
@@ -41,7 +104,7 @@
 }
 ```
 
-## Send transaction
+## send-tx
 
 ```shell
 {
