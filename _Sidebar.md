@@ -8,6 +8,6 @@
 ### API
 [Client usage](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage)
 
-[Client debug](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage)
+[Client debug](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug)
 ### Load testing
 [Load testing results](https://github.com/metahashorg/metahash-fullnode-client/wiki/Load-testing-results)
