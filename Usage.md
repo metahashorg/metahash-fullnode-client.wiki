@@ -178,14 +178,26 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"create-tx", "param
 ```
 
 ## send-tx
+Метод для отправки транзакции.
+### Parameters
+`address` - адрес кошелька отправителя в HEX-формате.
 
+`to` - адрес кошелька получателя в HEX-формате.
+ 
+`value` - величина перевода
+
+`nonce` - число исходящих транзакций с адреса на момент данной транзакции, т.е. = count_spent + 1
+### Returns
+`result` - hash транзакции
+
+Подробнее о формировании и отправки транзакции читайте в [статье](https://developers.metahash.org/hc/en-us/articles/360003271694-Creating-transactions).
+### Example
 ```shell
-{
-  "id":decimal, 
-  "version":"1.0.0",
-  "method":"send-tx", 
-  "params":{"address":"hexstr", "to":"hexstr", "value":decimal, "nonce":decimal}
-}
+// Request
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"send-tx", "params":{"address":"0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c", "to":"0x0004cd0ecb06e091efd2fc486d13c94eafd422486d0d3fc80c","value":1, "nonce":1}}' 0.0.0.0:9999
+
+// Result
+{"jsonrpc":"2.0","id":1,"result":"27857e9bf3e00c35cbfb0d09870250af7585dfdf7b946265e97c8c5f244beaa5"}
 ```
 
 ## Get block by hash
