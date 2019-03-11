@@ -9,7 +9,7 @@
 # API Reference
 
 ## generate
-Генерирует кошелек, в той сети, в которой запущен MHC клиент.
+It generates wallet in the network where MHC client runs.
 ### Parameters
 none
 ### Returns
@@ -19,7 +19,7 @@ none
 
 `prv_key` - wallet private key
 
-Также создаются 2 файла в папке /opt/mhp/wallet.main/ (main - если сеть запущена в main сети. Виды сетей: main|dev|v8) c именем созданного кошелька и расширениями prv и pub для приватного и публичного ключей соответственно.
+Besides, 2 files are created in the folder: /opt/mhp/wallet.main/ (main means that the network runs in the main network. There are several types of networks: main|dev|v8) with the name of a created wallet and prv and pub extensions for private and public keys, respectively. 
 ### Example
 ```shell
 // Request
@@ -43,23 +43,23 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"generate"}' 0.0.0.
 ```
 
 ## fetch-balance
-Возвращает текущее состояние баланса для указанного в запросе адреса в той сети, в которой запущен MHC клиент.
+It returns current balance for the specified in the request address in the network where MHC client runs.  
 ### Parameters
-`address` - адрес кошелька в HEX-формате.
+`address` - wallet address in HEX format.
 ### Returns
 `address` - wallet
 
-`received` - получено
+`received` - amount received
 
-`spent` - потрачено
+`spent` - amount spent
 
-`count_received` - количество поступлений
+`count_received` - number of receipts
 
-`count_spent":0` - количество отправлений
+`count_spent":0` - number of sendings
 
-`block_number` - номер блока в блокчейне
+`block_number` - block number in the blockchain 
 
-`currentBlock` - количество блоков в блокчейне на данный момент
+`currentBlock` - number of blocks in the blockchain currently
 ### Example
 ```shell
 // Request
@@ -83,19 +83,19 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"fetch-balance", "p
 ```
 
 ## fetch-history
-Возвращает всю историю транзакций для указанного в запросе адреса в той сети, в которой запущен MHC клиент.
+It returns all transaction history for the specified in the request address in the network where the MHC client runs.  
 ### Parameters
-`address` - адрес кошелька в HEX-формате.
+`address` - wallet address in HEX format.
 ### Returns
-`from` - с какого адреса совершен перевод
+`from` - address amount was transferred from 
 
-`to` - на какой адрес совершен перевод
+`to` - address amount was transferred to
 
-`value` - сколько переведено
+`value` - amount of transfer
 
-`transaction` - hash транзакции с данным переводом
+`transaction` - transaction hash 
 
-`timestamp` - дата и время совершения транзакции в формате timestamp
+`timestamp` - date and time of the transaction in timestamp format
 ### Example
 ```shell
 // Request
@@ -126,33 +126,33 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"fetch-history", "p
 ```
 
 ## create-tx
-Метод для создания транзакции.
+Method for creating transactions.
 ### Parameters
-`address` - адрес кошелька отправителя в HEX-формате.
+`address` - sender wallet address in HEX format
 
-`to` - адрес кошелька получателя в HEX-формате.
+`to` - recipient wallet address in HEX format
  
-`value` - величина перевода
+`value` - amount of transfer
 
-`nonce` - число исходящих транзакций с адреса на момент данной транзакции, т.е. = count_spent + 1
+`nonce` - number of outgoing transactions from the address at the time of this transaction, i.e. = count_spent + 1
 ### Returns
-`transaction` - hash транзакции
+`transaction` - transaction hash 
 
-`to` - адрес кошелька получателя в HEX-формате
+`to` - recipient wallet address in HEX format
 
-`value` - величина перевода
+`value` - amount of transfer
 
-`fee` - размер комиссии
+`fee` - fee rate
 
-`nonce` - число исходящих транзакций с адреса на момент данной транзакции
+`nonce` - number of outgoing transactions from the address at the time of this transaction
 
-`data` - данные, прикрепленные к транзакции в Hex-формате
+`data` - transaction-related data in HEX format
 
-`pubkey` - публичный ключ отправителя 
+`pubkey` - sender public key 
 
-`sign` - сформированная подпись транзакции.
+`sign` - generated transaction signature
 
-Подробнее о формировании и отправки транзакции читайте в [статье](https://developers.metahash.org/hc/en-us/articles/360003271694-Creating-transactions).
+To find out more about creating and sending transactions read the [article](https://developers.metahash.org/hc/en-us/articles/360003271694-Creating-transactions).
 ### Example
 ```shell
 // Request
@@ -178,19 +178,19 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"create-tx", "param
 ```
 
 ## send-tx
-Метод для отправки транзакции.
+Method for sending transactions.
 ### Parameters
-`address` - адрес кошелька отправителя в HEX-формате.
+`address` - sender wallet address in HEX format
 
-`to` - адрес кошелька получателя в HEX-формате.
+`to` - recipient wallet address in HEX format
  
-`value` - величина перевода
+`value` - amount of transfer
 
-`nonce` - число исходящих транзакций с адреса на момент данной транзакции, т.е. = count_spent + 1
+`nonce` - number of outgoing transactions from the address at the time of this transaction, i.e. = count_spent + 1
 ### Returns
-`result` - hash транзакции
+`result` - transaction hash
 
-Подробнее о формировании и отправки транзакции читайте в [статье](https://developers.metahash.org/hc/en-us/articles/360003271694-Creating-transactions).
+To find out more about creating and sending transactions read the [article](https://developers.metahash.org/hc/en-us/articles/360003271694-Creating-transactions).
 ### Example
 ```shell
 // Request
