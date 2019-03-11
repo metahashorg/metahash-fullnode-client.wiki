@@ -5,6 +5,12 @@
 * [fetch-history](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#fetch-history)
 * [create-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#create-tx)
 * [send-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#send-tx)
+* [get-block-by-hash](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#get-block-by-hash)
+* [get-block-by-number](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#get-block-by-number)
+* [get-count-blocks](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#get-count-blocks)
+* [get-dump-block-by-hash](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#get-dump-block-by-hash)
+* [get-dump-block-by-number](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#get-dump-block-by-number)
+* [get-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#get-tx)
 
 # API Reference
 
@@ -200,29 +206,91 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"send-tx", "params"
 {"jsonrpc":"2.0","id":1,"result":"27857e9bf3e00c35cbfb0d09870250af7585dfdf7b946265e97c8c5f244beaa5"}
 ```
 
-## Get block by hash
+## get-block-by-hash
+Просмотр информации о конкретном блоке из блокчейна по его хэшу.
+### Parameters
+`hash` - hash блока
 
+`type` - тип запрашиваемой информации: 2 - полный дамп блока, 1 - только хэши, 0 или отсутствует - только заголовок блока.
+### Returns
+`hash` - hash блока
+
+`prev_hash` - hash предыдущего блока
+
+`tx_hash` - hash транзакции
+
+`number` - номер блока
+
+`timestamp` - момент создания блока в формате timestamp
+
+`size` - размер блока
+
+`fileName` - имя файла с сохраненной о блоке информацией.
+### Example
 ```shell
+// Request
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-block-by-hash", "params":{"hash":"1172121c30fa86757a193170966903ef7a3dbb9dcdbad906040730f90465fb82", "type":0}}' 0.0.0.0:9999
+
+// Result
 {
-  "id":decimal, 
-  "version":"1.0.0",
-  "method":"get-block-by-hash", 
-  "params":{"hash":"hexstr", "type":decimal, "countTxs":decimal, "beginTx":decimal}
+  "jsonrpc":"2.0",
+  "id":1,
+  "result":
+  {
+    "hash":"1172121c30fa86757a193170966903ef7a3dbb9dcdbad906040730f90465fb82",
+    "prev_hash":"5d21042bc72ccdef03e27881375668abb3be33579714db3dfec101eba1521646",
+    "tx_hash":"45df25ee86ae2245bde6bdc05e5b9910e45518b8825e361f5848ceae5bbd66a6",
+    "number":7907,
+    "timestamp":1545252302,
+    "size":275,
+    "fileName":"/data/metahash/20181219.blk"
+  }
 }
 ```
 
-## Get block by number
+## get-block-by-number
+Просмотр информации о конкретном блоке из блокчейна по его номеру.
+### Parameters
+`number` - номер блока
 
+`type` - тип запрашиваемой информации: 2 - полный дамп блока, 1 - только хэши, 0 или отсутствует - только заголовок блока.
+### Returns
+`hash` - hash блока
+
+`prev_hash` - hash предыдущего блока
+
+`tx_hash` - hash транзакции
+
+`number` - номер блока
+
+`timestamp` - момент создания блока в формате timestamp
+
+`size` - размер блока
+
+`fileName` - имя файла с сохраненной о блоке информацией.
+### Example
 ```shell
+// Request
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-block-by-number", "params":{"number":7907, "type":0}}' 0.0.0.0:9999
+
+// Result
 {
-  "id":decimal, 
-  "version":"1.0.0",
-  "method":"get-block-by-number", 
-  "params":{"number":decimal, "type":decimal, "countTxs":decimal, "beginTx": decimal}
+  "jsonrpc":"2.0",
+  "id":1,
+  "result":
+  {
+    "hash":"1172121c30fa86757a193170966903ef7a3dbb9dcdbad906040730f90465fb82",
+    "prev_hash":"5d21042bc72ccdef03e27881375668abb3be33579714db3dfec101eba1521646",
+    "tx_hash":"45df25ee86ae2245bde6bdc05e5b9910e45518b8825e361f5848ceae5bbd66a6",
+    "number":7907,
+    "timestamp":1545252302,
+    "size":275,
+    "fileName":"/data/metahash/20181219.blk"
+  }
 }
 ```
 
-## Get blocks count
+## get-count-blocks
 
 ```shell
 {
@@ -232,7 +300,7 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"send-tx", "params"
 }
 ```
 
-## Get block dump by hash
+## get-dump-block-by-hash
 
 ```shell
 {
@@ -243,7 +311,7 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"send-tx", "params"
 }
 ```
 
-## Get block dump by number
+## get-dump-block-by-number
 
 ```shell
 {
@@ -254,7 +322,7 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"send-tx", "params"
 }
 ```
 
-## Get transaction
+## get-tx
 
 ```shell
 {
@@ -265,7 +333,7 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"send-tx", "params"
 }
 ```
 
-## Get status
+## status
 
 ```shell
 {
