@@ -291,12 +291,24 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-block-by-numbe
 ```
 
 ## get-count-blocks
-
+Получение информации об общем числе блоков в блокчейн (длина цепочки блоков)
+### Parameters
+none
+### Returns
+`count_blocks` - длина цепочки блоков
+### Example
 ```shell
+// Request
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-count-blocks"}' 0.0.0.0:9999
+
+// Result
 {
-  "id":decimal, 
-  "version":"1.0.0",
-  "method":"get-count-blocks"
+  "jsonrpc":"2.0",
+  "id":1,
+  "result":
+  {
+    "count_blocks":7907
+  }
 }
 ```
 
@@ -330,15 +342,5 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-block-by-numbe
   "version":"1.0.0",
   "method":"get-tx", 
   "params":{"hash":"hexstr"}
-}
-```
-
-## status
-
-```shell
-{
-  "id":decimal, 
-  "version":"1.0.0",
-  "method":"status"
 }
 ```
