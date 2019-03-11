@@ -126,13 +126,54 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"fetch-history", "p
 ```
 
 ## create-tx
+Метод для создания транзакции.
+### Parameters
+`address` - адрес кошелька отправителя в HEX-формате.
 
+`to` - адрес кошелька получателя в HEX-формате.
+ 
+`value` - величина перевода
+
+`nonce` - число исходящих транзакций с адреса на момент данной транзакции, т.е. = count_spent + 1
+### Returns
+`transaction` - hash транзакции
+
+`to` - адрес кошелька получателя в HEX-формате
+
+`value` - величина перевода
+
+`fee` - размер комиссии
+
+`nonce` - число исходящих транзакций с адреса на момент данной транзакции
+
+`data` - данные, прикрепленные к транзакции в Hex-формате
+
+`pubkey` - публичный ключ отправителя 
+
+`sign` - сформированная подпись транзакции.
+
+Подробнее о формировании и отправки транзакции читайте в [статье](https://developers.metahash.org/hc/en-us/articles/360003271694-Creating-transactions).
+### Example
 ```shell
+// Request
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"create-tx", "params":{"address":"0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c", "to":"0x0004cd0ecb06e091efd2fc486d13c94eafd422486d0d3fc80c","value":1, "nonce":1}}' 0.0.0.0:9999
+
+// Result
 {
-  "id":decimal, 
-  "version":"1.0.0",
-  "method":"create-tx", 
-  "params":{"address":"hexstr", "to":"hexstr", "value":decimal, "nonce":decimal}
+  "jsonrpc":"2.0",
+  "id":1,
+  "method":"mhc_send",
+  "params":
+  {
+    "transaction":"0004cd0ecb06e091efd2fc486d13c94eafd422486d0d3fc80c01000100",
+    "to":"0x0004cd0ecb06e091efd2fc486d13c94eafd422486d0d3fc80c",
+    "value":"1",
+    "fee":"",
+    "nonce":"1",
+    "data":"",
+    "pubkey":"30563...1ed0af",
+    "sign":"304502...adf804"
+  }
 }
 ```
 
