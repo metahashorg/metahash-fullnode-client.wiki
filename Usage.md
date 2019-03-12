@@ -209,7 +209,7 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"send-tx", "params"
 ## get-block-by-hash
 View info on a specified blockchain block by its hash.
 ### Parameters
-`hash` - hash блока
+`hash` - block hash
 
 `type` - type of requested info: 2 - full block dump, 1 - only hashes, 0 or there isn’t - only block name.
 ### Returns
@@ -313,34 +313,72 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-count-blocks"}
 ```
 
 ## get-dump-block-by-hash
-
+Получить дамп блока по его хэшу.
+### Parameters
+`hash` - block hash
+### Returns
+`dump` - дамп блока
+### Example
 ```shell
-{
-  "id":decimal, 
-  "version":"1.0.0",
-  "method":"get-dump-block-by-hash", 
-  "params":{"hash":"hexstr"}
-}
+// Request
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-dump-block-by-hash", "params":{"hash":"1172121c30fa86757a193170966903ef7a3dbb9dcdbad906040730f90465fb82"}}' 0.0.0.0:9999
+
+// Result
+{"jsonrpc":"2.0","id":1,"result":{"dump":"0123456789abcdefcead1a5c000000005d21042bc72ccdef03e27881375668abb3be33579714db3dfec101eba152164645df25ee86ae2245bde6bdc05e5b9910e45518b8825e361f5848ceae5bbd66a6c1001e954698a8d7d32d491866c19e4ceaab3458696492e96d670100fa6c0900483046022100f443ae752e606fa162dfffc66e7a03788deb38d9c5ba56111bb6a93665de46440221008afa421023f9d93e3037ca3dced2288ba89c62c67875e832a79925e82ab46bb2583056301006072a8648ce3d020106052b8104000a034200047f2c35bdb88d6a1d778322c0604d3dd96eaf83e624f4bd4bbe0aa0d5d84f955e88023886c49294fa6eb080043755e5f895746c1afa3f47e277c30bb9ba013a6d00"}}
 ```
 
 ## get-dump-block-by-number
-
+Получить дамп блока по его номеру.
+### Parameters
+`number` - block number
+### Returns
+`dump` - дамп блока
+### Example
 ```shell
-{
-  "id":decimal, 
-  "version":"1.0.0",
-  "method":"get-dump-block-by-number", 
-  "params":{"number":decimal}
-}
+// Request
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-dump-block-by-number", "params":{"number":7907}}' 0.0.0.0:9999
+
+// Result
+{"jsonrpc":"2.0","id":1,"result":{"dump":"0123456789abcdefcead1a5c000000005d21042bc72ccdef03e27881375668abb3be33579714db3dfec101eba152164645df25ee86ae2245bde6bdc05e5b9910e45518b8825e361f5848ceae5bbd66a6c1001e954698a8d7d32d491866c19e4ceaab3458696492e96d670100fa6c0900483046022100f443ae752e606fa162dfffc66e7a03788deb38d9c5ba56111bb6a93665de46440221008afa421023f9d93e3037ca3dced2288ba89c62c67875e832a79925e82ab46bb2583056301006072a8648ce3d020106052b8104000a034200047f2c35bdb88d6a1d778322c0604d3dd96eaf83e624f4bd4bbe0aa0d5d84f955e88023886c49294fa6eb080043755e5f895746c1afa3f47e277c30bb9ba013a6d00"}}
 ```
 
 ## get-tx
+Просмотр информации о транзакции
+### Parameters
+`hash` - transaction hash
+### Returns
 
+### Example
 ```shell
+// Request
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-tx", "params":{"hash":"27857e9bf3e00c35cbfb0d09870250af7585dfdf7b946265e97c8c5f244beaa5"}}' 0.0.0.0:9999
+
+// Result
 {
-  "id":decimal, 
-  "version":"1.0.0",
-  "method":"get-tx", 
-  "params":{"hash":"hexstr"}
+  "jsonrpc":"2.0",
+  "id":1,
+  "result":
+  {
+    "transaction":
+    {
+      "from":"0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c",
+      "to":"0x0004cd0ecb06e091efd2fc486d13c94eafd422486d0d3fc80c",
+      "value":1,
+      "transaction":"27857e9bf3e00c35cbfb0d09870250af7585dfdf7b946265e97c8c5f244beaa5",
+      "data":"",
+      "timestamp":1545308555,
+      "type":"block",
+      "blockNumber":7972,
+      "signature":"3044022076...2bad167d93b",
+      "publickey":"3056301006072a86...c9ba98268c33c329bd59781ed0af",
+      "fee":0,
+      "realFee":0,
+      "nonce":1,
+      "status":"ok"
+    },
+    "countBlocks":141069,
+    "knownBlocks":141069
+  }
 }
+
 ```
