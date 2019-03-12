@@ -347,7 +347,37 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-dump-block-by-
 ### Parameters
 `hash` - transaction hash
 ### Returns
+`from` - address amount was transferred from 
 
+`to` - address amount was transferred to
+
+`value` - amount of transfer
+
+`transaction` - transaction hash 
+
+`data` - transaction-related data in HEX format
+
+`timestamp` - date and time of the transaction in timestamp format
+
+`type` - тип транзакции, существуют следующие типы:
+
+`blockNumber` - номер блока в блокчейн
+
+`signature` - generated transaction signature
+
+`publickey` - sender public key 
+
+`fee` - планируемое fee rate
+
+`realFee` - фактическое fee rate
+
+`nonce` - number of outgoing transactions from the address at the time of this transaction
+
+`status` - статус транзакции, существуют следующие статусы:
+
+`countBlocks` - number of blocks of the blockchain на момент данной транзакции
+
+`knownBlocks` - ?
 ### Example
 ```shell
 // Request
