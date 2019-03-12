@@ -63,7 +63,7 @@ It returns current balance for the specified in the request address in the netwo
 
 `count_spent":0` - number of sendings
 
-`block_number` - block number in the blockchain 
+`block_number` - number of block where the last balance change was made
 
 `currentBlock` - number of blocks in the blockchain currently
 ### Example
@@ -140,7 +140,7 @@ Method for creating transactions.
  
 `value` - amount of transfer
 
-`nonce` - number of outgoing transactions from the address at the time of this transaction, i.e. = count_spent + 1
+`nonce` - (optional) number of outgoing transactions from the address at the time of this transaction, i.e. = count_spent + 1
 ### Returns
 `transaction` - transaction hash 
 
@@ -192,7 +192,7 @@ Method for sending transactions.
  
 `value` - amount of transfer
 
-`nonce` - number of outgoing transactions from the address at the time of this transaction, i.e. = count_spent + 1
+`nonce` - (optional) number of outgoing transactions from the address at the time of this transaction, i.e. = count_spent + 1
 ### Returns
 `result` - transaction hash
 
