@@ -167,3 +167,35 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"status"}' 0.0.0.0:
 }
 ```
 Актуальная на текущий момент версия файла конфигурации: [v8-config](https://github.com/metahashorg/metahash-fullnode-client/blob/master/pre_compiled/settings.json.v8)
+
+# Логгирование и хранение информации
+При создании кошельков в любой из сети main|dev|v8 для каждого адреса создается пара ключей: приватный и публичный, они создаются автоматически при генерации адреса в сети и хранятся в каталогах:
+* net-main
+
+  Каталог: `/opt/mhp/wallet.main/`
+
+  Файлы вида: 
+
+    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.prv` - приватный ключ для адреса 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
+
+    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.pub` - публичный ключ для адреса 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
+
+* net-dev
+
+  Каталог: `/opt/mhp/wallet.dev/`
+
+  Файлы вида: 
+
+    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.prv` - приватный ключ для адреса 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
+
+    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.pub` - публичный ключ для адреса 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
+
+* net-v8
+
+  Каталог: `/opt/mhp/wallet.v8/`
+
+  Файлы вида: 
+    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.prv` - приватный ключ для адреса 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
+
+    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.pub` - публичный ключ для адреса 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
+
