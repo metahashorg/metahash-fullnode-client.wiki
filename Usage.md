@@ -140,7 +140,7 @@ Method for creating transactions.
  
 `value` - amount of transfer
 
-`nonce` - (optional) number of outgoing transactions from the address at the time of this transaction, i.e. = count_spent + 1
+`nonce` - number of outgoing transactions from the address at the time of this transaction, i.e. = count_spent + 1
 ### Returns
 `transaction` - transaction hash 
 
@@ -207,25 +207,25 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"send-tx", "params"
 ```
 
 ## get-block-by-hash
-Просмотр информации о конкретном блоке из блокчейна по его хэшу.
+View info on a specified blockchain block by its hash.
 ### Parameters
 `hash` - hash блока
 
-`type` - тип запрашиваемой информации: 2 - полный дамп блока, 1 - только хэши, 0 или отсутствует - только заголовок блока.
+`type` - type of requested info: 2 - full block dump, 1 - only hashes, 0 or there isn’t - only block name.
 ### Returns
-`hash` - hash блока
+`hash` - block hash
 
-`prev_hash` - hash предыдущего блока
+`prev_hash` - hash of the previous block
 
-`tx_hash` - hash транзакции
+`tx_hash` - transaction hash
 
-`number` - номер блока
+`number` - block number
 
-`timestamp` - момент создания блока в формате timestamp
+`timestamp` - time the block that created in timestamp format 
 
-`size` - размер блока
+`size` - block size
 
-`fileName` - имя файла с сохраненной о блоке информацией.
+`fileName` - name of the file containing info on the block.
 ### Example
 ```shell
 // Request
@@ -249,25 +249,25 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-block-by-hash"
 ```
 
 ## get-block-by-number
-Просмотр информации о конкретном блоке из блокчейна по его номеру.
+View info on a specified blockchain block by its number.
 ### Parameters
-`number` - номер блока
+`number` - block number
 
-`type` - тип запрашиваемой информации: 2 - полный дамп блока, 1 - только хэши, 0 или отсутствует - только заголовок блока.
+`type` - type of requested info: 2 - full block dump, 1 - only hashes, 0 or there isn’t - only block name.
 ### Returns
-`hash` - hash блока
+`hash` - block hash
 
-`prev_hash` - hash предыдущего блока
+`prev_hash` - hash of the previous block
 
-`tx_hash` - hash транзакции
+`tx_hash` - transaction hash
 
-`number` - номер блока
+`number` - block number
 
-`timestamp` - момент создания блока в формате timestamp
+`timestamp` - time the block that created in timestamp format 
 
-`size` - размер блока
+`size` - block size
 
-`fileName` - имя файла с сохраненной о блоке информацией.
+`fileName` - name of the file containing info on the block.
 ### Example
 ```shell
 // Request
@@ -291,11 +291,11 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-block-by-numbe
 ```
 
 ## get-count-blocks
-Получение информации об общем числе блоков в блокчейн (длина цепочки блоков)
+Getting info on the total number of blocks in the blockchain (the length of the chain of blocks)
 ### Parameters
 none
 ### Returns
-`count_blocks` - длина цепочки блоков
+`count_blocks` - number of blocks of the blockchain
 ### Example
 ```shell
 // Request
