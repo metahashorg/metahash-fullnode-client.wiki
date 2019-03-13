@@ -23,9 +23,9 @@ none
 
 `allow_state_blocks` - если false: state блоки игнорируются, если true: state блоки поддерживаются
 
-`jrpc_timeout` - ?
+`jrpc_timeout` - таймаут выполнения json rpc
 
-`jrpc_conn_timeout` - ? 
+`jrpc_conn_timeout` - таймаут подключения json-rpc 
 ### Example
 ```shell
 // Request
