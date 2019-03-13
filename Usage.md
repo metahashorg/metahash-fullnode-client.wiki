@@ -367,9 +367,9 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-dump-block-by-
 
 `publickey` - sender public key 
 
-`fee` - планируемое fee rate
+`fee` - предложенное fee
 
-`realFee` - фактическое fee rate
+`realFee` - фактическое fee, снятое за данную транзакцию
 
 `nonce` - number of outgoing transactions from the address at the time of this transaction
 
