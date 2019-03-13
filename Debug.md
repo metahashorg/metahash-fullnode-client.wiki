@@ -5,27 +5,27 @@
 # API Reference
 
 ## status
-Получение информации о состоянии сети, в которой запущен MHC клиент.
+Getting info on the state of the network where MHC client runs.
 ### Parameters
 none
 ### Returns
-`version` - версия MHC-клиента
+`version` - MHC client version
 
-`git_hash` - hash последнего коммита репозитория, из которого собрана текущая версия MHC клиента
+`git_hash` - hash of the last commit of the repository the current MHC client version is built from
 
-`network_tor_name` - имя и PORT торрента, который использует MHC клиент
+`network_tor_name` - name and PORT of the torrent used by MHC client
 
-`network_proxy_name` - имя и PORT proxy, который использует MHC клиент
+`network_proxy_name` - name and PORT proxy used by MHC client
 
-`network_tor` - IP-адрес и PORT торрента, который использует MHC клиент
+`network_tor` -IP address and PORT torrent used by MHC client
 
-`network_proxy` - IP-адрес и PORT proxy, который использует MHC клиент
+`network_proxy` - IP address and PORT proxy used by MHC client
 
-`allow_state_blocks` - если false: state блоки игнорируются, если true: state блоки поддерживаются
+`allow_state_blocks` - if false: state blocks are ignored, if true: state blocks are supported
 
-`jrpc_timeout` - таймаут выполнения json rpc
+`jrpc_timeout` - json rpc running timeout
 
-`jrpc_conn_timeout` - таймаут подключения json-rpc 
+`jrpc_conn_timeout` - json-rpc connection timeout 
 ### Example
 ```shell
 // Request
@@ -50,36 +50,36 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"status"}' 0.0.0.0:
 }
 ```
 
-# Файл конфигурации
-Для настройки работы MetaHash FullNode Client используются конфигурационные файлы. Для каждой сети свой конфигурационный файл:
-* [Общая структура конфигов]()
+# Config file
+To configure MetaHash FullNode Client you need to use config files. There are special config files for each network: 
+* [General config structure](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#General-config-structure)
 * [net-dev](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#net-dev)
 * [net-main](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#net-main)
 * [net-v8](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#net-v8)
 
-## Общая структура конфигов
+## General config structure
 ```shell
 {
   "service":
   {
-    "threads": 4, // Количество тредов
-    "port": 9999 // Порт, на котором сервис будет принимать запросы
+    "threads": 4, // Number of threads
+    "port": 9999 // Port where service accepts requests
   },
   "server":
   {
-    "tor": "tor.net-*.metahash.org:5795", // сеть для чтения и отправки транзакций
-    "proxy": "proxy.net-*.metahash.org:9999" // сеть для чтения и отправки транзакций
+    "tor": "tor.net-*.metahash.org:5795", // network for reading and sending transactions
+    "proxy": "proxy.net-*.metahash.org:9999" // network for reading and sending transactions
   },
   "system":
   {
-    "wallets-storage": "./wallets", // Папка, куда будут складываться кошельки
-    "blocks_folder": "./blocks/", // Папки для хранения базы данных блоков
-    "leveldb_folder": "./leveldb/",  // Папки для хранения базы данных блоков
-    "validate_blocks": false, // Валидировать ли блоки
-    "use_local_database": true, // Выкачивать базу данных или посылать запросы каждый раз на сервера tor.
-    "jrpc_conn_timeout": 1000, // таймаут подключения json-rpc
-    "jrpc_timeout": 60000, // таймаут выполнения json rpc
-    "allow_state_blocks": false // разрешать возвращать стейт блоки
+    "wallets-storage": "./wallets", // Folder for storing wallets
+    "blocks_folder": "./blocks/", // Folders for storing a block database
+    "leveldb_folder": "./leveldb/",  // Folders for storing a block database
+    "validate_blocks": false, // Validate blocks or not
+    "use_local_database": true, // Download database or send request to tor servers every time
+    "jrpc_conn_timeout": 1000, // json-rpc connection timeout
+    "jrpc_timeout": 60000, // json rpc running timeout
+    "allow_state_blocks": false // allow to return state blocks
   }
 }
 ```
@@ -111,7 +111,7 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"status"}' 0.0.0.0:
  }
 }
 ```
-Актуальная на текущий момент версия файла конфигурации: [dev-config](https://github.com/metahashorg/metahash-fullnode-client/blob/master/pre_compiled/settings.json.dev)
+Current config file version: [dev-config](https://github.com/metahashorg/metahash-fullnode-client/blob/master/pre_compiled/settings.json.dev)
 
 ## net-main
 ```shell
@@ -140,7 +140,7 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"status"}' 0.0.0.0:
  }
 }
 ```
-Актуальная на текущий момент версия файла конфигурации: [main-config](https://github.com/metahashorg/metahash-fullnode-client/blob/master/pre_compiled/settings.json.main)
+Current config file version: [main-config](https://github.com/metahashorg/metahash-fullnode-client/blob/master/pre_compiled/settings.json.main)
 
 ## net-v8
 ```shell
@@ -166,36 +166,37 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"status"}' 0.0.0.0:
  }
 }
 ```
-Актуальная на текущий момент версия файла конфигурации: [v8-config](https://github.com/metahashorg/metahash-fullnode-client/blob/master/pre_compiled/settings.json.v8)
+Current config file version: [v8-config](https://github.com/metahashorg/metahash-fullnode-client/blob/master/pre_compiled/settings.json.v8)
 
-# Логгирование и хранение информации
-При создании кошельков в любой из сети main|dev|v8 для каждого адреса создается пара ключей: приватный и публичный, они создаются автоматически при генерации адреса в сети и хранятся в каталогах:
+# Logging and storing info
+When creating wallets in any network main|dev|v8 there will be automatically generated public and private keys for each address and they are stored in directories:
 * net-main
 
-  Каталог: `/opt/mhp/wallet.main/`
+  Directory: `/opt/mhp/wallet.main/`
 
-  Файлы вида: 
+  Files are as follows:
 
-    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.prv` - приватный ключ для адреса 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
+    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.prv` - private key for address: 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
 
-    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.pub` - публичный ключ для адреса 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
+    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.pub` - public key for address: 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
 
 * net-dev
 
-  Каталог: `/opt/mhp/wallet.dev/`
+  Directory: `/opt/mhp/wallet.dev/`
 
-  Файлы вида: 
+  Files are as follows:
 
-    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.prv` - приватный ключ для адреса 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
+    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.prv` - private key for address: 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
 
-    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.pub` - публичный ключ для адреса 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
+    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.pub` - public key for address: 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
 
 * net-v8
 
-  Каталог: `/opt/mhp/wallet.v8/`
+  Directory: `/opt/mhp/wallet.v8/`
 
-  Файлы вида: 
-    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.prv` - приватный ключ для адреса 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
+  Files are as follows:
 
-    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.pub` - публичный ключ для адреса 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
+    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.prv` - private key for address: 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
+
+    `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.pub` - public key for address: 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
 
