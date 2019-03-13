@@ -221,7 +221,7 @@ View info on a specified blockchain block by its hash.
 
 `number` - block number
 
-`timestamp` - time the block that created in timestamp format 
+`timestamp` - time the block was created in timestamp format 
 
 `size` - block size
 
@@ -295,7 +295,7 @@ Getting info on the total number of blocks in the blockchain (the length of the 
 ### Parameters
 none
 ### Returns
-`count_blocks` - number of blocks of the blockchain
+`count_blocks` - number of blocks in the blockchain
 ### Example
 ```shell
 // Request
@@ -313,11 +313,11 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-count-blocks"}
 ```
 
 ## get-dump-block-by-hash
-Получить дамп блока по его хэшу.
+Getting block dump by its hash.
 ### Parameters
 `hash` - block hash
 ### Returns
-`dump` - дамп блока
+`dump` - block dump
 ### Example
 ```shell
 // Request
@@ -328,11 +328,11 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-dump-block-by-
 ```
 
 ## get-dump-block-by-number
-Получить дамп блока по его номеру.
+Getting block dump by its number.
 ### Parameters
 `number` - block number
 ### Returns
-`dump` - дамп блока
+`dump` - block dump
 ### Example
 ```shell
 // Request
@@ -343,7 +343,7 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-dump-block-by-
 ```
 
 ## get-tx
-Просмотр информации о транзакции
+View info on transaction
 ### Parameters
 `hash` - transaction hash
 ### Returns
@@ -359,25 +359,25 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-dump-block-by-
 
 `timestamp` - date and time of the transaction in timestamp format
 
-`type` - тип блока, существуют следующие типы block, state, forging. Подробнее читайте в [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
+`type` - block type, there are the following types: block, state, forging. For more details read [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
 
-`blockNumber` - номер блока в блокчейн
+`blockNumber` - block number in blockchain
 
 `signature` - generated transaction signature
 
 `publickey` - sender public key 
 
-`fee` - предложенное fee
+`fee` - estimated fee
 
-`realFee` - фактическое fee, снятое за данную транзакцию
+`realFee` - actual fee paid for transaction
 
 `nonce` - number of outgoing transactions from the address at the time of this transaction
 
-`status` - статус транзакции, существуют следующие статусы: "ok", "error", "pending", "module_not_set". Подробнее читайте в [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
+`status` - transaction status, there are the following: "ok", "error", "pending", "module_not_set". For more details read  [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
 
-`countBlocks` - число выкаченных блоков
+`countBlocks` - number of downloaded blocks
 
-`knownBlocks` - количество известных на текущий момент времени (но возможно невыкачанных) блоков
+`knownBlocks` - number of currently known blocks (but possible not downloaded)
 ### Example
 ```shell
 // Request
@@ -410,5 +410,4 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-tx", "params":
     "knownBlocks":141069
   }
 }
-
 ```
