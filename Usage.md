@@ -359,7 +359,7 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-dump-block-by-
 
 `timestamp` - date and time of the transaction in timestamp format
 
-`type` - тип транзакции, существуют следующие типы:
+`type` - тип блока, существуют следующие типы block, state, forging. Подробнее читайте в [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
 
 `blockNumber` - номер блока в блокчейн
 
@@ -373,11 +373,11 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-dump-block-by-
 
 `nonce` - number of outgoing transactions from the address at the time of this transaction
 
-`status` - статус транзакции, существуют следующие статусы:
+`status` - статус транзакции, существуют следующие статусы: "ok", "error", "pending", "module_not_set". Подробнее читайте в [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
 
-`countBlocks` - number of blocks of the blockchain на момент данной транзакции
+`countBlocks` - число выкаченных блоков
 
-`knownBlocks` - ?
+`knownBlocks` - количество известных на текущий момент времени (но возможно невыкачанных) блоков
 ### Example
 ```shell
 // Request
