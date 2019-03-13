@@ -21,7 +21,7 @@ none
 
 `network_proxy` - IP-адрес и PORT proxy, который использует MHC клиент
 
-`allow_state_blocks` - ?
+`allow_state_blocks` - если false: state блоки игнорируются, если true: state блоки поддерживаются
 
 `jrpc_timeout` - ?
 
