@@ -11,6 +11,7 @@
 * [get-dump-block-by-hash](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#get-dump-block-by-hash)
 * [get-dump-block-by-number](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#get-dump-block-by-number)
 * [get-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#get-tx)
+* [fetch-transaction](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#fetch-transaction)
 
 # API Reference
 
@@ -409,5 +410,90 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-tx", "params":
     "countBlocks":141069,
     "knownBlocks":141069
   }
+}
+```
+
+## fetch-transaction
+Метод, позволяющей найти все транзакции с определенным значением поля `data`.
+### Parameters
+`address` - wallet address in HEX format.
+
+`data` - данные, которые необходимо искать в поле data во всех транзакциях данного кошелька, in HEX format. 
+### Returns
+`from` - address amount was transferred from 
+
+`to` - address amount was transferred to
+
+`value` - amount of transfer
+
+`transaction` - transaction hash 
+
+`data` - transaction-related data in HEX format
+
+`timestamp` - date and time of the transaction in timestamp format
+
+`type` - block type, there are the following types: block, state, forging. For more details read [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
+
+`blockNumber` - block number in blockchain
+
+`signature` - generated transaction signature
+
+`publickey` - sender public key 
+
+`fee` - estimated fee
+
+`realFee` - actual fee paid for transaction
+
+`nonce` - number of outgoing transactions from the address at the time of this transaction
+
+`intStatus` - числовое значение, обозначающее типа транзакции. For more details read  [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
+
+`status` - transaction status, there are the following: "ok", "error", "pending", "module_not_set". For more details read  [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
+### Example
+```shell
+// Request
+curl -X POST --data '{"id":1, "version":"1.0.0","method":"fetch-transaction", "params":{"address":"0x00e5cc4426dffdb85ab2773c4d2537b9f319989eac9ab9ba22", "data":"35"}}' 0.0.0.0:9999
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":1,
+  "result":
+  [
+    {
+      "from":"0x00e5cc4426dffdb85ab2773c4d2537b9f319989eac9ab9ba22",
+      "to":"0x001b3b70b8710b7fc1b12b3c1668d667dce83b8dac7d987c33",
+      "value":500,
+      "transaction":"6bfba3a9dc340f3befc974d3d707c9be321fb56a0cad36af2f43356730321dda",
+      "data":"3335",
+      "timestamp":1552436277,
+      "type":"block",
+      "blockNumber":142055,
+      "signature":"3045022026ccc809047fe4...a597a7a0d",
+      "publickey":"3056301006072a8648...a09bb1b070309c",
+      "fee":0,
+      "realFee":0,
+      "nonce":17,
+      "intStatus":20,
+      "status":"ok"
+    },
+    {
+      "from":"0x00e5cc4426dffdb85ab2773c4d2537b9f319989eac9ab9ba22",
+      "to":"0x001b3b70b8710b7fc1b12b3c1668d667dce83b8dac7d987c33",
+      "value":500,
+      "transaction":"76dfaebc78455164d1f350f54222fde4d766e6b0085a96f97f6e23de228b2858",
+      "data":"3335",
+      "timestamp":1552435996,
+      "type":"block",
+      "blockNumber":141976,
+      "signature":"3045022100f7bb949a1abd140...e6699",
+      "publickey":"3056301006...e5ab35a4a1018d9ddb41a09bb1b070309c",
+      "fee":0,
+      "realFee":0,
+      "nonce":16,
+      "intStatus":20,
+      "status":"ok"
+    }
+  ]
 }
 ```
