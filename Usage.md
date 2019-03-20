@@ -414,11 +414,11 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-tx", "params":
 ```
 
 ## fetch-transaction
-Метод, позволяющей найти все транзакции с определенным значением поля `data`.
+Method that allows to find all transactions with a specific value of `data` field.
 ### Parameters
 `address` - wallet address in HEX format.
 
-`data` - данные, которые необходимо искать в поле data во всех транзакциях данного кошелька, in HEX format. 
+`data` - data to be looked for in the data field in all transactions of this wallet in HEX format.
 ### Returns
 `from` - address amount was transferred from 
 
@@ -446,7 +446,7 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-tx", "params":
 
 `nonce` - number of outgoing transactions from the address at the time of this transaction
 
-`intStatus` - числовое значение, обозначающее типа транзакции. For more details read  [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
+`intStatus` - numerical value that specifies the type of transaction. For more details read [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
 
 `status` - transaction status, there are the following: "ok", "error", "pending", "module_not_set". For more details read  [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
 ### Example
