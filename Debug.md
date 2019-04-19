@@ -83,13 +83,13 @@ To configure MetaHash FullNode Client you need to use config files. There are sp
   },
   "extensions":
   {
-    "use_tracking_history": false, // флаг, показывающий сохранять ли транзакции
-    "tracking_history_folder": "./tracking_history" // папка, куда сохранять транзакции*
+    "use_tracking_history": false, // flag indicating whether to save transactions or not
+    "tracking_history_folder": "./tracking_history" // folder to save transactions in it*
   }
 }
 ```
 
-*- транзакции сохраняются только для адресов, указанных в конфигурационном файле вида:
+*- transactions are saved only for addresses specified in the config file as follows:
 ```shell
 {
   "list":
@@ -99,13 +99,13 @@ To configure MetaHash FullNode Client you need to use config files. There are sp
   ]
 }
 ```
-где 
+where 
 
-`address` - адрес, для которого надо сохранять транзакции. 
+`address` - is the address to save transactions for. 
 
-`last_known` - необходимо оставлять пустым, используется для отслеживания последних транзакций
+`last_known` - shall be empty, it is used to track last transactions.
 
-Данный конфигурационный файл с адресами должен храниться в той же папке, что и указана в поле `tracking_history_folder`.
+This config file containing addresses must be saved in the same folder that is specified in the `tracking_history_folder` field.
 
 ## net-dev
 ```shell
