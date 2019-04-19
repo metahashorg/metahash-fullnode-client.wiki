@@ -254,8 +254,17 @@ View info on a specified blockchain block by its number.
 ### Parameters
 `number` - block number
 
-`type` - type of requested info: 2 - full block dump, 1 - only hashes, 0 or there isn’t - only block name.
+`type` - type of requested info: 
+ 
+* 2 - full block dump, 
+* 1 - only hashes, 
+* 0 or there isn’t - only block name. 
+
+Ниже расписаны примеры запросов и ответов для всех значений type.
+
 ### Returns
+`type` - block type, there are the following types: block, state, forging. For more details read [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
+
 `hash` - block hash
 
 `prev_hash` - hash of the previous block
@@ -266,10 +275,20 @@ View info on a specified blockchain block by its number.
 
 `timestamp` - time the block that created in timestamp format 
 
+`count_txs` - количество транзакций в блоке
+
+`sign` - подпись
+
 `size` - block size
 
-`fileName` - name of the file containing info on the block.
-### Example
+`fileName` - name of the file containing info on the block
+
+`signatures` - массив подписей
+
+`txs` - массив описаний транзакций в соответствии с запрошенным типом.
+
+### Example for type=0
+
 ```shell
 // Request
 curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-block-by-number", "params":{"number":7907, "type":0}}' 0.0.0.0:9999
@@ -278,15 +297,91 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-block-by-numbe
 {
   "jsonrpc":"2.0",
   "id":1,
-  "result":
+  "result": 
   {
+    "type":"block",
     "hash":"1172121c30fa86757a193170966903ef7a3dbb9dcdbad906040730f90465fb82",
     "prev_hash":"5d21042bc72ccdef03e27881375668abb3be33579714db3dfec101eba1521646",
     "tx_hash":"45df25ee86ae2245bde6bdc05e5b9910e45518b8825e361f5848ceae5bbd66a6",
     "number":7907,
     "timestamp":1545252302,
+    "count_txs":1,
+    "sign":"",
     "size":275,
-    "fileName":"/data/metahash/20181219.blk"
+    "fileName":"/data/metahash/20181219.blk",
+    "signatures":[]
+  }
+}
+```
+
+### Example for type=1
+```shell
+// Request
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-block-by-number", "params":{"number":7907, "type":1}}' 0.0.0.0:9999
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":1,
+  "result":
+  {
+    "type":"block",
+    "hash":"1172121c30fa86757a193170966903ef7a3dbb9dcdbad906040730f90465fb82",
+    "prev_hash":"5d21042bc72ccdef03e27881375668abb3be33579714db3dfec101eba1521646",
+    "tx_hash":"45df25ee86ae2245bde6bdc05e5b9910e45518b8825e361f5848ceae5bbd66a6",
+    "number":7907,
+    "timestamp":1545252302,
+    "count_txs":1,
+    "sign":"",
+    "size":275,
+    "fileName":"/data/metahash/20181219.blk",
+    "signatures":[],
+    "txs":["0130eb721450f48e7fcb41b084ac170546422e83b59c0b7c88657ad797e08c83"]
+  }
+}
+```
+
+### Example for type=2
+```shell
+// Request
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-block-by-number", "params":{"number":7907, "type":2}}' 0.0.0.0:9999
+
+// Result
+{
+"jsonrpc":"2.0",
+"id":1,
+"result":
+  {
+    "type":"block",
+    "hash":"1172121c30fa86757a193170966903ef7a3dbb9dcdbad906040730f90465fb82",
+    "prev_hash":"5d21042bc72ccdef03e27881375668abb3be33579714db3dfec101eba1521646",
+    "tx_hash":"45df25ee86ae2245bde6bdc05e5b9910e45518b8825e361f5848ceae5bbd66a6",
+    "number":7907,
+    "timestamp":1545252302,
+    "count_txs":1,
+    "sign":"",
+    "size":275,
+    "fileName":"/data/metahash/20181219.blk",
+    "signatures":[],
+    "txs":
+    [
+      {
+        "from":"0x004dd5169c91f8f67de32a9a8c3a6b7e037fd636ac4d4b3207",
+        "to":"0x001e954698a8d7d32d491866c19e4ceaab3458696492e96d67",
+        "value":1,
+        "transaction":"0130eb721450f48e7fcb41b084ac170546422e83b59c0b7c88657ad797e08c83",
+        "data":"",
+        "timestamp":1545252302,
+        "type":"block",
+        "blockNumber":7907,
+        "signature":"3046022100f443ae...6bb2",
+        "publickey":"30563010060795746c1...a6d",
+        "fee":0,
+        "realFee":0,
+        "nonce":2412,
+        "status":"ok"
+      }
+    ]
   }
 }
 ```
