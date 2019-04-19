@@ -263,7 +263,7 @@ View info on a specified blockchain block by its number.
 * 1 - only hashes, 
 * 0 or there isn’t - only block name. 
 
-Ниже расписаны примеры запросов и ответов для всех значений type.
+Ниже расписаны примеры запросов и ответов для всех значений type ([type=0](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#example-for-type0), [type=1](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#example-for-type1), [type=2](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#example-for-type2)).
 
 ### Returns
 `type` - block type, there are the following types: block, state, forging. For more details read [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
