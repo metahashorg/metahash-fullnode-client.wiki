@@ -80,9 +80,32 @@ To configure MetaHash FullNode Client you need to use config files. There are sp
     "jrpc_conn_timeout": 1000, // json-rpc connection timeout
     "jrpc_timeout": 60000, // json rpc running timeout
     "allow_state_blocks": false // allow to return state blocks
+  },
+  "extensions":
+  {
+    "use_tracking_history": false, // флаг, показывающий сохранять ли транзакции
+    "tracking_history_folder": "./tracking_history" // папка, куда сохранять транзакции*
   }
 }
 ```
+
+*- транзакции сохраняются только для адресов, указанных в конфигурационном файле вида:
+```shell
+{
+  "list":
+  [
+    {"address": "", "last_known": ""},
+    ...
+  ]
+}
+```
+где 
+
+`address` - адрес, для которого надо сохранять транзакции. 
+
+`last_known` - необходимо оставлять пустым, используется для отслеживания последних транзакций
+
+Данный конфигурационный файл с адресами должен храниться в той же папке, что и указана в поле `tracking_history_folder`.
 
 ## net-dev
 ```shell
