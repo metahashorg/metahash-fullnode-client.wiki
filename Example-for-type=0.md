@@ -1,6 +1,6 @@
 ```shell
 // Request
-curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-block-by-number", "params":{"number":7907, "type":0}}' 0.0.0.0:9999
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-block-by-number", "params":{"number":356619, "type":0}}' 0.0.0.0:9999
 
 // Result
 {
