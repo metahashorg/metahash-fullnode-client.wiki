@@ -263,7 +263,7 @@ View info on a specified blockchain block by its number.
 * 1 - only hashes, 
 * 0 or there isn’t - only block name. 
 
-Ниже расписаны примеры запросов и ответов для всех значений type ([type=0](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#example-for-type0), [type=1](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#example-for-type1), [type=2](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#example-for-type2)).
+Below you can find examples of requests and responses for all type values ([type=0](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#example-for-type0), [type=1](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#example-for-type1), [type=2](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#example-for-type2)).
 
 ### Returns
 `type` - block type, there are the following types: block, state, forging. For more details read [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
@@ -276,19 +276,19 @@ View info on a specified blockchain block by its number.
 
 `number` - block number
 
-`timestamp` - time the block that created in timestamp format 
+`timestamp` - time the block was created in timestamp format 
 
-`count_txs` - количество транзакций в блоке
+`count_txs` - number of transactions in the block
 
-`sign` - подпись
+`sign` - signature
 
 `size` - block size
 
 `fileName` - name of the file containing info on the block
 
-`signatures` - массив подписей
+`signatures` - array of signatures
 
-`txs` - массив описаний транзакций в соответствии с запрошенным типом.
+`txs` - array of transactions descriptions according to the requested type.
 
 ### Example for type=0
 ```shell
