@@ -5,6 +5,7 @@
 * [fetch-history](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#fetch-history)
 * [create-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#create-tx)
 * [send-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#send-tx)
+  * [send-tx-after-create-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#send-tx-after-create-tx) 
 * [get-block-by-hash](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#get-block-by-hash)
 * [get-block-by-number](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#get-block-by-number)
   * [example-for-type0](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#example-for-type0)
@@ -208,6 +209,31 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"send-tx", "params"
 
 // Result
 {"jsonrpc":"2.0","id":1,"result":"27857e9bf3e00c35cbfb0d09870250af7585dfdf7b946265e97c8c5f244beaa5"}
+```
+
+### send-tx (after create-tx)
+Метод для отправки транзакции, созданной ранее через метод create-tx.
+### Parameters
+`transaction` - transaction hash, выданный в результате выполнения create-tx.
+
+`address` - sender wallet address in HEX format (должен совпадать с указанным при выполнении create-tx)
+
+`to` - recipient wallet address in HEX format (должен совпадать с указанным при выполнении create-tx)
+ 
+`value` - amount of transfer (должно совпадать с указанным при выполнении create-tx)
+
+`nonce` - (optional) number of outgoing transactions from the address at the time of this transaction, i.e. = count_spent + 1 (должен совпадать с указанным при выполнении create-tx)
+### Returns
+`result` - transaction hash
+
+To find out more about creating and sending transactions read the [article](https://developers.metahash.org/hc/en-us/articles/360003271694-Creating-transactions).
+### Example
+```shell
+// Request
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"send-tx", "params":{"transaction":"0004cd0ecb06e091efd2fc486d...486d0d3fc80c01000100", "address":"0x002382e6e78e4f97ee63...42e80a34c076c118cb288e3c", "to":"0x0004cd0ecb06e091ef...6d13c94eafd422486d0d3fc80c","value":1, "nonce":1}}' 0.0.0.0:9999
+
+// Result
+{"jsonrpc":"2.0","id":1,"result":"27857e9bf3e00c35cbfb0d09870...fdf7b946265e97c8c5f244beaa5"}
 ```
 
 ## get-block-by-hash
