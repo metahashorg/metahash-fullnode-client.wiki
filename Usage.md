@@ -1,6 +1,7 @@
 # API List
 
 * [generate](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#generate)
+* [validate](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage/_edit#validate)
 * [fetch-balance](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#fetch-balance)
 * [fetch-history](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#fetch-history)
 * [create-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#create-tx)
@@ -51,6 +52,22 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"generate"}' 0.0.0.
 // And files:
 /opt/mhp/wallet.main/0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.prv
 /opt/mhp/wallet.main/0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.pub
+```
+
+## validate
+Проверка адреса на валидность
+### Parameters
+`address` - wallet address in HEX format.
+### Returns
+Сообщение с результатом проверки валидности: валиден адрес или ошибка валидации.
+
+### Example
+```shell
+// Request
+curl -s -X POST --data '{"id":1,"method": "validate", "params":{"address": "0x001fc6f4b81787b2256879b0c163e4210b2b211975b5c605f4"}}' 0.0.0.0:9999
+
+// Result
+{"jsonrpc":"2.0","id":1,"error":{"code":-32602,"message":"address not valid"}}
 ```
 
 ## fetch-balance
@@ -223,6 +240,8 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"send-tx", "params"
 `value` - amount of transfer (должно совпадать с указанным при выполнении create-tx)
 
 `nonce` - (optional) number of outgoing transactions from the address at the time of this transaction, i.e. = count_spent + 1 (должен совпадать с указанным при выполнении create-tx)
+
+`type` - 1, показывает, что происходит отправка транзакции из созданной ранее методом create-tx
 ### Returns
 `result` - transaction hash
 
@@ -230,7 +249,7 @@ To find out more about creating and sending transactions read the [article](http
 ### Example
 ```shell
 // Request
-curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"send-tx", "params":{"transaction":"0004cd0ecb06e091efd2fc486d...486d0d3fc80c01000100", "address":"0x002382e6e78e4f97ee63...42e80a34c076c118cb288e3c", "to":"0x0004cd0ecb06e091ef...6d13c94eafd422486d0d3fc80c","value":1, "nonce":1}}' 0.0.0.0:9999
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"send-tx", "params":{"transaction":"0004cd0ecb06e091efd2fc486d...486d0d3fc80c01000100", "address":"0x002382e6e78e4f97ee63...42e80a34c076c118cb288e3c", "to":"0x0004cd0ecb06e091ef...6d13c94eafd422486d0d3fc80c", "value":1, "nonce":1, "type":1}}' 0.0.0.0:9999
 
 // Result
 {"jsonrpc":"2.0","id":1,"result":"27857e9bf3e00c35cbfb0d09870...fdf7b946265e97c8c5f244beaa5"}
