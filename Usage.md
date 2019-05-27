@@ -1,7 +1,7 @@
 # API List
 
 * [generate](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#generate)
-* [validate](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage/_edit#validate)
+* [validate](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#validate)
 * [fetch-balance](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#fetch-balance)
 * [fetch-history](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#fetch-history)
 * [create-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#create-tx)
@@ -55,12 +55,15 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"generate"}' 0.0.0.
 ```
 
 ## validate
-Проверка адреса на валидность
+This method is used to check whether the address is valid or not.
 ### Parameters
 `address` - wallet address in HEX format.
 ### Returns
-Сообщение с результатом проверки валидности: валиден адрес или ошибка валидации.
-
+A message, which displays the result of calling the method.
+Examples:
+* valid address
+* address not valid
+* validation error
 ### Example
 ```shell
 // Request
@@ -229,19 +232,19 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"send-tx", "params"
 ```
 
 ### send-tx (after create-tx)
-Метод для отправки транзакции, созданной ранее через метод create-tx.
+This method is used to send a previously created transaction by calling create-tx.
 ### Parameters
-`transaction` - transaction hash, выданный в результате выполнения create-tx.
+`transaction` - transaction hash, received in the result of calling create-tx.
 
-`address` - sender wallet address in HEX format (должен совпадать с указанным при выполнении create-tx)
+`address` - sender wallet address in HEX format (It must correspond to the result of the previously called create-tx)
 
-`to` - recipient wallet address in HEX format (должен совпадать с указанным при выполнении create-tx)
+`to` - recipient wallet address in HEX format (It must correspond to the result of the previously called create-tx)
  
-`value` - amount of transfer (должно совпадать с указанным при выполнении create-tx)
+`value` - amount of transfer (It must correspond to the result of the previously called create-tx)
 
-`nonce` - (optional) number of outgoing transactions from the address at the time of this transaction, i.e. = count_spent + 1 (должен совпадать с указанным при выполнении create-tx)
+`nonce` - (optional) number of outgoing transactions from the address at the time of this transaction, i.e. = count_spent + 1 (It must correspond to the result of the previously called create-tx
 
-`type` - 1, показывает, что происходит отправка транзакции из созданной ранее методом create-tx
+`type` - 1, refers to the process of sending a previously created transaction.
 ### Returns
 `result` - transaction hash
 
