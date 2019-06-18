@@ -234,17 +234,10 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"send-tx", "params"
 ### send-tx (after create-tx)
 This method is used to send a previously created transaction by calling create-tx.
 ### Parameters
-`transaction` - transaction hash, received in the result of calling create-tx.
+`transaction` - transaction hash, received in the result of calling create-tx. Hash contains all the info about transaction: recipient wallet address, value, nonce, etc.
 
 `address` - sender wallet address in HEX format (It must correspond to the result of the previously called create-tx)
 
-`to` - recipient wallet address in HEX format (It must correspond to the result of the previously called create-tx)
- 
-`value` - amount of transfer (It must correspond to the result of the previously called create-tx)
-
-`nonce` - (optional) number of outgoing transactions from the address at the time of this transaction, i.e. = count_spent + 1 (It must correspond to the result of the previously called create-tx
-
-`type` - 1, refers to the process of sending a previously created transaction.
 ### Returns
 `result` - transaction hash
 
@@ -252,7 +245,7 @@ To find out more about creating and sending transactions read the [article](http
 ### Example
 ```shell
 // Request
-curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"send-tx", "params":{"transaction":"0004cd0ecb06e091efd2fc486d...486d0d3fc80c01000100", "address":"0x002382e6e78e4f97ee63...42e80a34c076c118cb288e3c", "to":"0x0004cd0ecb06e091ef...6d13c94eafd422486d0d3fc80c", "value":1, "nonce":1, "type":1}}' 0.0.0.0:9999
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"send-tx", "params":{"transaction":"0004cd0ecb06e091efd2fc486d...486d0d3fc80c01000100", "address":"0x002382e6e78e4f97ee63...42e80a34c076c118cb288e3c"}}' 0.0.0.0:9999
 
 // Result
 {"jsonrpc":"2.0","id":1,"result":"27857e9bf3e00c35cbfb0d09870...fdf7b946265e97c8c5f244beaa5"}
