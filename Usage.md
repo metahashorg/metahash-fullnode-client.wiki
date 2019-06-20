@@ -4,6 +4,7 @@
 * [validate](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#validate)
 * [fetch-balance](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#fetch-balance)
 * [fetch-history](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#fetch-history)
+  * [fetch-history-pagination](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#fetch-history-pagination)
 * [create-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#create-tx)
 * [send-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#send-tx)
   * [send-tx-after-create-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#send-tx-after-create-tx) 
@@ -151,6 +152,46 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"fetch-history", "p
       "value":1000000,
       "transaction":"4ccac941fc83edced9514969ed86925f60d618d2cd773789b01790935e2a08b5",
       "timestamp":1545306639
+    }
+  ]
+}
+```
+
+## fetch-history-pagination
+Вызывается тот же метод fetch-history, но с определенными параметрами. Метод возвращает определенное число транзакций для указанного адреса, начиная с указанного номера транзакции в списке транзакций данного адреса.
+  
+### Parameters
+`address` - wallet address in HEX format.
+`countTxs` - количество транзакций, которые показывать. 
+`beginTx` - начиная с какой транзакции показывать, нумерация транзакций в истории адреса с 0
+
+### Returns
+`from` - address amount was transferred from 
+
+`to` - address amount was transferred to
+
+`value` - amount of transfer
+
+`transaction` - transaction hash 
+
+`timestamp` - date and time of the transaction in timestamp format
+### Example
+```shell
+// Request
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"fetch-history", "params": {"address":"0x00ab27d45c13f4862...65e64bcaf362d2e", "countTxs":1, "beginTx":2}}' 0.0.0.0:9999
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":1,
+  "result":
+  [
+    {
+      "from":"0x00c45f7954525b27...e0edfb2742d31462932719",
+      "to":"0x00ab27d45c13f4862df9...65e64bcaf362d2e",
+      "value":0,
+      "transaction":"ea27aa54a4e889eaf43a4c758745...05b6257f922024152651",
+      "timestamp":1553630400
     }
   ]
 }
