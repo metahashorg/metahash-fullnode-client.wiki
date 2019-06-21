@@ -158,14 +158,14 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"fetch-history", "p
 ```
 
 ## fetch-history-pagination
-Вызывается тот же метод fetch-history, но с параметрами определяющими необходимую часть истории транзакций. Метод возвращает определенное число транзакций для указанного адреса, начиная с указанного номера транзакции в списке транзакций данного адреса.
+The above-mentioned fetch-history method is called here too, but with parameters that play a significant role for the required part in the transaction history. The method returns the specified number of transactions for the given address, starting with the specified transaction number in the transaction list of this address.
   
 ### Parameters
 `address` - wallet address in HEX format.
 
-`countTxs` - количество транзакций, которые показывать. 
+`countTxs` - number of transactions to be displayed. 
 
-`beginTx` - начиная с какой транзакции показывать, нумерация транзакций в истории адреса с 0.
+`beginTx` - transaction to start displaying with, numbering in the address history starts with 0.
 
 ### Returns
 `from` - address amount was transferred from 
