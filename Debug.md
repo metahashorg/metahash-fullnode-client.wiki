@@ -1,14 +1,22 @@
-# API List
+* [API](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#API)
+* [Config file](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#Config-file)
+* [Logging and storing info](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#Logging-and-storing-info)
+* [Key Authorization(Авторизация по ключу)](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#Key-Authorization)
+
+
+# API
+
+## API List
 
 * [status](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#status)
 
-# API Reference
+## API Reference
 
-## status
+### status
 Getting info on the state of the network where MHC client runs.
-### Parameters
+#### Parameters
 none
-### Returns
+#### Returns
 `version` - MHC client version
 
 `git_hash` - hash of the last commit of the repository the current MHC client version is built from
@@ -26,7 +34,7 @@ none
 `jrpc_timeout` - json rpc running timeout
 
 `jrpc_conn_timeout` - json-rpc connection timeout 
-### Example
+#### Example
 ```shell
 // Request
 curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"status"}' 0.0.0.0:9999
@@ -223,3 +231,15 @@ When creating wallets in any network main|dev|v8 there will be automatically gen
 
     `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.pub` - public key for address: 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
 
+# Key Authorization
+(Авторизация по ключу)
+
+В клиенте доступна возможность авторизации по ключу, для этого в файле конфигурации существуют настройки:
+```shell
+"service":
+{
+  "auth_enable": true, // включена или отключена авторизация
+  "auth_key": "your_key" // значение ключа авторизации
+}
+```
+Если флаг `auth_enable` выставлен в `true`, значит авторизация по ключу включена. Соответственно, в приходящем на клиент http-запросе значение header `X-AUTH-KEY` (например, X-AUTH-KEY: your_key) будет сравниваться с значение `auth_key` из файла конфигурации и при совпадении значений ключей авторизация считается пройденной.
