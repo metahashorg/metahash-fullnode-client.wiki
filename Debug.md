@@ -1,7 +1,7 @@
 * [API](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#API)
 * [Config file](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#Config-file)
 * [Logging and storing info](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#Logging-and-storing-info)
-* [Key Authorization(Авторизация по ключу)](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#Key-Authorization)
+* [Key Authorization](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#Key-Authorization)
 
 
 # API
@@ -232,16 +232,15 @@ When creating wallets in any network main|dev|v8 there will be automatically gen
     `0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c.raw.pub` - public key for address: 0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c
 
 # Key Authorization
-(Авторизация по ключу)
 
-В клиенте доступна возможность авторизации по ключу, для этого в файле конфигурации существуют настройки:
+For key authorization, there are the following settings in the config file:
 ```shell
 "service":
 {
-  "auth_enable": true, // включена или отключена авторизация
-  "auth_key": "your_key" // значение ключа авторизации
+  "auth_enable": true, // authorization is enabled or disabled
+  "auth_key": "your_key" // authorization key value
 }
 ```
-Если флаг `auth_enable` выставлен в `true`, значит авторизация по ключу включена. 
+If there is the `auth_enable` flag in true, it means that the key authorization is enabled.
 
-Соответственно, в приходящем на клиент http-запросе значение header `X-AUTH-KEY` (например, `X-AUTH-KEY: your_key`) будет сравниваться с значение `auth_key` из файла конфигурации и при совпадении значений ключей авторизация считается пройденной.
+Therefore, the `X-AUTH-KEY` header value sent to the client's http request (for example, `X-AUTH-KEY: your_key`) will be compared to the `auth_key` value from the config file and, if the key values match, the authorization is successful.
