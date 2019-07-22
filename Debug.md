@@ -2,7 +2,7 @@
 * [Config file](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#Config-file)
 * [Logging and storing info](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#Logging-and-storing-info)
 * [Key Authorization](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#Key-Authorization)
-
+* [1](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#1)
 
 # API
 
@@ -244,3 +244,24 @@ For key authorization, there are the following settings in the config file:
 If there is the `auth_enable` flag in true, it means that the key authorization is enabled.
 
 Therefore, the `X-AUTH-KEY` header value sent to the client's http request (for example, `X-AUTH-KEY: your_key`) will be compared to the `auth_key` value from the config file and, if the key values match, the authorization is successful.
+
+# 1
+# Проверка подписи
+
+Начиная с блока id=12893 доступна подпись ядрами. В файле конфигурации за проверку подписи отвечают следующие поля:
+```shell
+"system":
+{
+  "blocks_cache_block_verification": true, // флаг включена или выключена проверка подписи (true - включена)
+  "cores":[ // массив ядер
+    "0x0028dd1ca2951fe554ef526d60ff55a64776ee5e033120ca91",
+    "0x005140a0ae997aeae77c09d7d4ccf97aa65695a9a1e28812bd",
+    "0x0057b301028c5e0c234bb35b611fc8d3d15c797fb39ef768a4",
+    "0x0069fce976a40fbd2c894f1fe635255fc16c80bfe17ce65f5e",
+    "0x007fce3c1e56c67f963428b3dcdfc4400408918b843d1652ec",
+    "0x00a88a888d16a23991e73b4081b745eec0f56cdc7063baa360",
+    "0x00f3dc22cbe3519ce94e9bf12145d61789da0bfd26bbdf7999"]
+}
+```
+Верификация доступна только для тех блоков, для которых верификация возможна.
+
