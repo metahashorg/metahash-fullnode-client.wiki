@@ -2,7 +2,7 @@
 * [Config file](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#Config-file)
 * [Logging and storing info](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#Logging-and-storing-info)
 * [Key Authorization](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#Key-Authorization)
-* [1](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#1)
+* [Signature verification](https://github.com/metahashorg/metahash-fullnode-client/wiki/Debug#Signature-verification)
 
 # API
 
