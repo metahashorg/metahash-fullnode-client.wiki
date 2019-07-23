@@ -245,15 +245,14 @@ If there is the `auth_enable` flag in true, it means that the key authorization 
 
 Therefore, the `X-AUTH-KEY` header value sent to the client's http request (for example, `X-AUTH-KEY: your_key`) will be compared to the `auth_key` value from the config file and, if the key values match, the authorization is successful.
 
-# 1
-# Проверка подписи
+# Signature verification
 
-Для включения проверки подписи блоков при кэшировании блоков, необходимо настроить следующие поля в файле конфигурации:
+In order to enable block signature verification while block caching, you need to configure the following fields in the config file:
 ```shell
 "system":
 {
-  "blocks_cache_block_verification": true, // флаг включена или выключена проверка подписи (true - включена)
-  "cores":[ // массив ядер
+  "blocks_cache_block_verification": true, //  flag that shows if signature verification is enabled or disabled (true means enabled)
+  "cores":[ // array of cores
     "0x0028dd1ca2951fe554ef526d60ff55a64776ee5e033120ca91",
     "0x005140a0ae997aeae77c09d7d4ccf97aa65695a9a1e28812bd",
     "0x0057b301028c5e0c234bb35b611fc8d3d15c797fb39ef768a4",
@@ -263,5 +262,5 @@ Therefore, the `X-AUTH-KEY` header value sent to the client's http request (for 
     "0x00f3dc22cbe3519ce94e9bf12145d61789da0bfd26bbdf7999"]
 }
 ```
-При этом каждый блок будет проверяться на наличие и соответствие подписей указанных в конфигурации.
+Each block will be checked for signatures and their compliance with configuration.
 
