@@ -574,6 +574,8 @@ View info on transaction
 
 `blockNumber` - block number in blockchain
 
+`blockIndex` - block index in blockchain
+
 `signature` - generated transaction signature
 
 `publickey` - sender public key 
@@ -586,13 +588,15 @@ View info on transaction
 
 `status` - transaction status, there are the following: "ok", "error", "pending", "module_not_set". For more details read  [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
 
+`intStatus` - numerical value that specifies the type of transaction. For more details read [MetaHash-Wiki](https://github.com/metahashorg/MetaHash/wiki)
+
 `countBlocks` - number of downloaded blocks
 
 `knownBlocks` - number of currently known blocks (but possible not downloaded)
 ### Example
 ```shell
 // Request
-curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-tx", "params":{"hash":"27857e9bf3e00c35cbfb0d09870250af7585dfdf7b946265e97c8c5f244beaa5"}}' 0.0.0.0:9999
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-tx", "params":{"hash":"9de7dd84fc5160fff8980a6830d2b74a3705d14010e17c5944ef34ebad9b4cf2"}}' 0.0.0.0:9999
 
 // Result
 {
@@ -602,23 +606,25 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"get-tx", "params":
   {
     "transaction":
     {
-      "from":"0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c",
-      "to":"0x0004cd0ecb06e091efd2fc486d13c94eafd422486d0d3fc80c",
-      "value":1,
-      "transaction":"27857e9bf3e00c35cbfb0d09870250af7585dfdf7b946265e97c8c5f244beaa5",
-      "data":"",
-      "timestamp":1545308555,
+      "from":"0x0028dd1ca2951fe554ef526d60ff55a64776ee5e033120ca91",
+      "to":"0x0028dd1ca2951fe554ef526d60ff55a64776ee5e033120ca91",
+      "value":0,
+      "transaction":"9de7dd84fc5160fff8980a6830d2b74a3705d14010e17c5944ef34ebad9b4cf2",
+      "data":"bb6e32ab731388986ca2ab26f550c05bfb6b55c3bb6d315c80809234844684f9",
+      "timestamp":1564061837,
       "type":"block",
-      "blockNumber":7972,
-      "signature":"3044022076...2bad167d93b",
-      "publickey":"3056301006072a86...c9ba98268c33c329bd59781ed0af",
+      "blockNumber":98829,
+      "blockIndex":0,
+      "signature":"304602210092c5...cf15b",
+      "publickey":"305930130...a3cc2cbf4b48d5a133e7a1233cccc",
       "fee":0,
       "realFee":0,
-      "nonce":1,
+      "nonce":85581,
+      "intStatus":1,
       "status":"ok"
     },
-    "countBlocks":141069,
-    "knownBlocks":141069
+    "countBlocks":98832,
+    "knownBlocks":98832
   }
 }
 ```
