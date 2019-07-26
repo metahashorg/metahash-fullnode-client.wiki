@@ -294,6 +294,8 @@ Method for sending transactions.
 `value` - amount of transfer
 
 `nonce` - (optional) number of outgoing transactions from the address at the time of this transaction, i.e. = count_spent + 1
+
+`data` - transaction-related data (string)
 ### Returns
 `result` - transaction hash
 
