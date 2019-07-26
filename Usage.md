@@ -89,27 +89,60 @@ It returns current balance for the specified in the request address in the netwo
 
 `count_spent":0` - number of sendings
 
+`count_txs`  - количество транзакций
+
 `block_number` - number of block where the last balance change was made
 
 `currentBlock` - number of blocks in the blockchain currently
+
+`hash` - hash структуры для определения наличия изменений
+
+`countDelegatedOps` - число делегаций
+
+`delegate` - amount delegated from this address
+
+`undelegate` - amount undelegated from this address (returned to this address)
+
+`delegated` - всего delegated
+
+`undelegated` - всего undelegated
+
+`reserved` - Если есть pending транзакции делегации, то поле `reserved` > 0. Это означает, что статус транзакции пока не известен, но скорее всего будет потрачено столько (при удачном прохождении транзакции).
+
+`countForgedOps` - количество Forged
+
+`forged` - всего нафоржено
+
+Если в адресе нет транзакций делегации, то полей `countDelegatedOps`, `delegate`, `undelegate`, `delegated`, `undelegated` не будет.
+
 ### Example
 ```shell
 // Request
-curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"fetch-balance", "params": {"address":"0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c"}}' 0.0.0.0:9999
+curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"fetch-balance", "params": {"address":"0x00198d5800883f696e6ddbcd2a299b47e65f2ae468eaee8717"}}' 0.0.0.0:9999
 
 // Result
 {
   "jsonrpc":"2.0",
   "id":1,
-  "result": 
+  "result":
   {
-    "address":"0x002382e6e78e4f97ee636ba6ff42e80a34c076c118cb288e3c",
-    "received":1000000,
-    "spent":0,
-    "count_received":1,
-    "count_spent":0,
-    "block_number":7969,
-    "currentBlock":7970
+    "address":"0x00198d5800883f696e6ddbcd2a299b47e65f2ae468eaee8717",
+    "received":137669198176,
+    "spent":119098000356,
+    "count_received":2223,
+    "count_spent":27,
+    "count_txs":2250,
+    "block_number":74081,
+    "currentBlock":98917,
+    "hash":"6412359454663277467",
+    "countDelegatedOps":224,
+    "delegate":37940000000,
+    "undelegate":22492000000,
+    "delegated":2774939312999,
+    "undelegated":1759234375948,
+    "reserved":0,
+    "countForgedOps":20,
+    "forged":114176198176
   }
 }
 ```
