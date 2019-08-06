@@ -89,31 +89,31 @@ It returns current balance for the specified in the request address in the netwo
 
 `count_spent":0` - number of sendings
 
-`count_txs`  - количество транзакций
+`count_txs`  - number of transactions
 
 `block_number` - number of block where the last balance change was made
 
 `currentBlock` - number of blocks in the blockchain currently
 
-`hash` - hash структуры для определения наличия изменений
+`hash` - hash of the structure to determine if there are any changes
 
-`countDelegatedOps` - число делегаций
+`countDelegatedOps` - number of delegations
 
 `delegate` - amount delegated from this address
 
 `undelegate` - amount undelegated from this address (returned to this address)
 
-`delegated` - всего delegated
+`delegated` - Total amount delegated
 
-`undelegated` - всего undelegated
+`undelegated` - Total amount undelegated
 
-`reserved` - Если есть pending транзакции делегации, то поле `reserved` > 0. Это означает, что статус транзакции пока не известен, но скорее всего будет потрачено столько (при удачном прохождении транзакции).
+`reserved` - If delegation transaction is pending, `reserved` field is > 0. It means that the transaction status is yet unknown, but most likely this value will be spent (if transaction has been successfull). 
 
-`countForgedOps` - количество Forged
+`countForgedOps` - Amount forged
 
-`forged` - всего нафоржено
+`forged` - Total amount forged
 
-Если в адресе нет транзакций делегации, то полей `countDelegatedOps`, `delegate`, `undelegate`, `delegated`, `undelegated` не будет.
+If there are no delegation transactions in the address, such fields as `countDelegatedOps`, `delegate`, `undelegate`, `delegated`, `undelegated` won't be available.
 
 ### Example
 ```shell
