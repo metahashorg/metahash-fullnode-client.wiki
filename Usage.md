@@ -242,19 +242,19 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"fetch-history", "p
 
   где `value` - true, false или отсутствует
 
-      `key`:
+  `key`:
 
-        `isInput` - Выдавать только транзакции isInput
+    isInput - Выдавать только транзакции isInput
 
-        `isOutput` - Выдавать только транзакции isOutput
+    isOutput - Выдавать только транзакции isOutput
 
-        `isSuccess` - Выдавать только транзакции success
+    isSuccess - Выдавать только транзакции success
 
-        `isForging` - Выдавать forging транзакции
+    isForging - Выдавать forging транзакции
 
-        `isTest` - Выдавать транзакции теста
+    isTest - Выдавать транзакции теста
 
-        `isDelegate` - Выдавать транзакции делегации
+    isDelegate - Выдавать транзакции делегации
 ### Returns
 `from` - address amount was transferred from 
 
