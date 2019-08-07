@@ -243,18 +243,12 @@ This method returns address history in accordance with the specified filters.
   where `value` - true,false or empty(unspecified)
 
   `key`:
-
-    isInput - Display only isInput transactions
-
-    isOutput - Display only isOutput transactions
-
-    isSuccess - Display only success transactions
-
-    isForging - Display only forging transactions
-
-    isTest - Display only test transactions
-
-    isDelegate - Display only delegation transactions
+* isInput - Display only isInput transactions
+* isOutput - Display only isOutput transactions
+* isSuccess - Display only success transactions
+* isForging - Display only forging transactions
+* isTest - Display only test transactions
+* isDelegate - Display only delegation transactions
 ### Returns
 `from` - address amount was transferred from 
 
