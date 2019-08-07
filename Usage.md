@@ -5,6 +5,7 @@
 * [fetch-balance](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#fetch-balance)
 * [fetch-history](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#fetch-history)
   * [fetch-history-pagination](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#fetch-history-pagination)
+  * [fetch-history-filter](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#fetch-history-filter)
 * [create-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#create-tx)
 * [send-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#send-tx)
   * [send-tx-after-create-tx](https://github.com/metahashorg/metahash-fullnode-client/wiki/Usage#send-tx-after-create-tx) 
@@ -227,6 +228,64 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"fetch-history", "p
       "value":0,
       "transaction":"ea27aa54a4e889eaf43a4c758745...05b6257f922024152651",
       "timestamp":1553630400
+    }
+  ]
+}
+```
+
+## fetch-history-filter
+Метод возвращает историю адреса в соответствии с указанными фильтрами.
+### Parameters
+`address` - wallet address in HEX format.
+
+`filters` - список фильтров в формате: [{"key": value}]
+
+  где `value` - true, false или отсутствует
+
+      `key`:
+
+        `isInput` - Выдавать только транзакции isInput
+
+        `isOutput` - Выдавать только транзакции isOutput
+
+        `isSuccess` - Выдавать только транзакции success
+
+        `isForging` - Выдавать forging транзакции
+
+        `isTest` - Выдавать транзакции теста
+
+        `isDelegate` - Выдавать транзакции делегации
+### Returns
+`from` - address amount was transferred from 
+
+`to` - address amount was transferred to
+
+`value` - amount of transfer
+
+`transaction` - transaction hash 
+
+`timestamp` - date and time of the transaction in timestamp format
+### Example
+```shell
+// Request
+curl -s -X POST --data '{"id":1, "method":"fetch-history", "params": {"address":"0x0034e78a1f332ca6004d...7d0247f6be3bce1d3", "filters": [{"isForging": true}]}}' 0.0.0.0:9999
+
+// Result
+{
+  "result":
+  [
+    {
+      "from":"InitialWalletTransaction",
+      "to":"0x0034e78a1f332ca60...d7d0247f6be3bce1d3",
+      "value":4000000000,
+      "transaction":"7aa2c9f0e82e1a29594cafdc790c...6b86990d3982b4c8dcdbcd1fa2ff5"
+    },
+    ...
+    {
+      "from":"0x00efe3b81eda8797...745d2ea3798de9141a09e228",
+      "to":"0x0034e78a1f332ca6004dced29bceb308d7d0247f6be3bce1d3",
+      "value":47,
+      "transaction":"4775b3782c1b5d94fe03298b5...6402c1bbeb20d64ab7e0a7dc"
     }
   ]
 }
