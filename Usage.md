@@ -234,27 +234,27 @@ curl -s -X POST --data '{"id":1, "version":"1.0.0", "method":"fetch-history", "p
 ```
 
 ## fetch-history-filter
-Метод возвращает историю адреса в соответствии с указанными фильтрами.
+This method returns address history in accordance with the specified filters.
 ### Parameters
 `address` - wallet address in HEX format.
 
-`filters` - список фильтров в формате: [{"key": value}]
+`filters` - filter list in the [{"key": value}] format
 
-  где `value` - true, false или отсутствует
+  where `value` - true,false or empty(unspecified)
 
   `key`:
 
-    isInput - Выдавать только транзакции isInput
+    isInput - Display only isInput transactions
 
-    isOutput - Выдавать только транзакции isOutput
+    isOutput - Display only isOutput transactions
 
-    isSuccess - Выдавать только транзакции success
+    isSuccess - Display only success transactions
 
-    isForging - Выдавать forging транзакции
+    isForging - Display only forging transactions
 
-    isTest - Выдавать транзакции теста
+    isTest - Display only test transactions
 
-    isDelegate - Выдавать транзакции делегации
+    isDelegate - Display only delegation transactions
 ### Returns
 `from` - address amount was transferred from 
 
