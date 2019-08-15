@@ -238,7 +238,7 @@ This method returns address history in accordance with the specified filters.
 ### Parameters
 `address` - wallet address in HEX format.
 
-`filters` - filter list in the [{"key": value}] format
+`filters` - filter list in the {"key": value} format
 
   where `value` - true,false or empty(unspecified)
 
@@ -262,7 +262,7 @@ This method returns address history in accordance with the specified filters.
 ### Example
 ```shell
 // Request
-curl -s -X POST --data '{"id":1, "method":"fetch-history", "params": {"address":"0x0034e78a1f332ca6004d...7d0247f6be3bce1d3", "filters": [{"isForging": true}]}}' 0.0.0.0:9999
+curl -s -X POST --data '{"id":1, "method":"fetch-history", "params": {"address":"0x0034e78a1f332ca6004d...7d0247f6be3bce1d3", "filters": {"isForging": true}}}' 0.0.0.0:9999
 
 // Result
 {
