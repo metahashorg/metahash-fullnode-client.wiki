@@ -722,7 +722,7 @@ Method that allows to find all transactions with a specific value of `data` fiel
 ### Parameters
 `address` - wallet address in HEX format.
 
-`data` - data to be looked for in the data field in all transactions of this wallet in HEX format.
+`data` - data to be looked for in the data field in all transactions of this wallet in string format.
 ### Returns
 `from` - address amount was transferred from 
 
